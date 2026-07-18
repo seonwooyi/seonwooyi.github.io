@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스냅피티 (Snappt) — 세미나 슬라이드를 조용히, 반듯하게</title>
+<meta name="description" content="세미나·강의의 발표 슬라이드를 촬영과 동시에 자동으로 잘라 반듯하게 보정하고, PDF·편집형 PowerPoint로 내보내는 iOS 앱. 무서버·무계정·온디바이스 암호화.">
+<style>
+:root{
+  --primary:#111111;--primary-active:#242424;--ink:#111111;--body:#374151;
+  --muted:#6b7280;--muted-soft:#898989;--hairline:#e5e7eb;--hairline-soft:#f3f4f6;
+  --canvas:#ffffff;--card:#f5f5f5;--soft:#f8f9fa;--dark:#101010;--dark-el:#1a1a1a;
+  --on-dark:#ffffff;--on-dark-soft:#a1a1aa;--success:#10b981;
+  --r-md:8px;--r-lg:12px;--r-xl:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--canvas);color:var(--ink);
+  font:400 16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Hiragino Kaku Gothic ProN","Microsoft YaHei",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.15;margin:0}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+/* ---------- nav ---------- */
+.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--hairline-soft)}
+.nav{display:flex;align-items:center;gap:20px;height:60px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:18px;letter-spacing:-.02em}
+.logo{width:24px;height:24px;border-radius:7px;background:var(--primary);position:relative;flex:none}
+.logo::after{content:"";position:absolute;inset:6px;border:1.5px solid #fff;border-radius:2px;
+  -webkit-clip-path:polygon(0 0,35% 0,35% 35%,0 35%,0 100%,100% 100%,100% 65%,65% 65%,65% 0);
+  clip-path:polygon(0 0,35% 0,35% 35%,0 35%,0 100%,100% 100%,100% 65%,65% 65%,65% 0)}
+.navlinks{display:none;gap:22px;font-size:14px;font-weight:500;color:var(--body)}
+.navlinks a{text-decoration:none}
+@media(min-width:820px){.navlinks{display:flex}}
+.grow{flex:1}
+.langs{display:flex;background:var(--soft);border-radius:999px;padding:4px;gap:2px}
+.lang{border:0;background:transparent;color:var(--muted);font:600 12px/1 inherit;
+  font-family:inherit;padding:7px 10px;border-radius:999px;cursor:pointer}
+.lang.on{background:var(--canvas);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 22px;
+  border-radius:var(--r-md);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+.btn-dark{background:var(--primary);color:#fff}
+.btn-dark:active{background:var(--primary-active)}
+.btn-ghost{background:var(--canvas);color:var(--ink);border:1px solid var(--hairline)}
+/* ---------- hero ---------- */
+.hero{padding:64px 0 80px}
+.hero-grid{display:grid;gap:48px;align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:32px}.hero{padding:88px 0 96px}}
+.eyebrow{display:inline-block;background:var(--card);border-radius:999px;padding:6px 14px;
+  font-size:13px;font-weight:600;color:var(--body);margin-bottom:20px}
+.hero h1{font-size:clamp(34px,5.4vw,54px);letter-spacing:-.03em;line-height:1.08}
+.hero .sub{margin-top:20px;color:var(--body);font-size:17px;max-width:33em}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-note{margin-top:14px;color:var(--muted);font-size:13px}
+/* ---------- phone mock (pure CSS) ---------- */
+.hero-visual{display:flex;justify-content:center}
+.phone{width:272px;border-radius:42px;background:#0b0b0c;padding:10px;
+  border:1px solid #26262a;box-shadow:0 24px 60px rgba(0,0,0,.18)}
+.screen{background:#151517;border-radius:33px;padding:12px 12px 16px;display:flex;flex-direction:column;gap:10px}
+.notch{width:96px;height:24px;background:#0b0b0c;border-radius:999px;margin:2px auto 0;flex:none}
+.hud{display:flex;justify-content:center}
+.chip{font-size:11px;font-weight:600;color:#d4d4d8;background:rgba(255,255,255,.09);
+  border-radius:999px;padding:5px 11px}
+.viewfinder{position:relative;height:252px;border-radius:14px;overflow:hidden;
+  background:linear-gradient(160deg,#2c2c31 0%,#212125 55%,#19191c 100%)}
+.slide{position:absolute;left:50%;top:50%;width:76%;aspect-ratio:4/3;background:#fff;border-radius:4px;
+  transform:translate(-50%,-50%) perspective(520px) rotateY(-11deg) rotateZ(-4deg);
+  box-shadow:0 12px 28px rgba(0,0,0,.45);padding:9% 10%;display:flex;flex-direction:column;gap:7%}
+.sl-t{height:11%;width:68%;background:#111;border-radius:3px}
+.sl-l{height:6%;background:#d1d5db;border-radius:3px}
+.sl-l.w80{width:80%}.sl-l.w62{width:62%}.sl-l.w71{width:71%}
+.sl-chart{margin-top:auto;height:32%;display:flex;align-items:flex-end;gap:7%;padding:0 2%}
+.sl-b{flex:1;background:#9ca3af;border-radius:2px 2px 0 0}
+.sl-b.h40{height:40%}.sl-b.h70{height:70%}.sl-b.h55{height:55%}.sl-b.hi{height:95%;background:#111}
+.fframe{position:absolute;inset:7% 6%;pointer-events:none}
+.c{position:absolute;width:20px;height:20px;border:3px solid #fff}
+.c.tl{top:0;left:0;border-right:0;border-bottom:0;border-top-left-radius:5px}
+.c.tr{top:0;right:0;border-left:0;border-bottom:0;border-top-right-radius:5px}
+.c.bl{bottom:0;left:0;border-right:0;border-top:0;border-bottom-left-radius:5px}
+.c.br{bottom:0;right:0;border-left:0;border-top:0;border-bottom-right-radius:5px}
+.vf-cap{text-align:center;font-size:11px;color:var(--on-dark-soft)}
+.strip{display:flex;gap:8px;justify-content:center}
+.th{width:46px;height:34px;background:#fff;border-radius:4px;opacity:.55;position:relative;flex:none}
+.th::after{content:"";position:absolute;left:18%;right:18%;top:22%;height:14%;background:#111;border-radius:1px}
+.th::before{content:"";position:absolute;left:18%;right:30%;top:52%;height:9%;background:#d1d5db;border-radius:1px}
+.th.on{opacity:1;outline:2px solid #fff;outline-offset:1px}
+.shutter{width:52px;height:52px;border-radius:50%;background:#fff;margin:2px auto 0;flex:none;
+  box-shadow:inset 0 0 0 3px #151517,0 0 0 3px rgba(255,255,255,.85)}
+/* ---------- sections ---------- */
+.section{padding:76px 0}
+@media(min-width:900px){.section{padding:96px 0}}
+.sec-head{max-width:640px;margin-bottom:40px}
+.sec-head h2{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.025em}
+.sec-head p{margin-top:12px;color:var(--body)}
+/* feature cards */
+.cards{display:grid;gap:16px}
+@media(min-width:860px){.cards{grid-template-columns:repeat(3,1fr);gap:24px}}
+.card{background:var(--card);border-radius:var(--r-lg);padding:30px}
+.card h3{font-size:18px;margin:18px 0 10px}
+.card p{color:var(--body);font-size:15px}
+.icon{width:40px;height:40px;position:relative}
+.ic-frame{position:absolute;inset:4px;border:2.5px solid var(--ink);border-radius:6px}
+.ic-frame::before{content:"";position:absolute;inset:5px;border:2px solid var(--muted);border-radius:3px;transform:rotate(-7deg)}
+.ic-stack::before,.ic-stack::after,.ic-stack i{content:"";position:absolute;left:5px;right:5px;height:8px;border-radius:3px;background:var(--ink)}
+.ic-stack::before{top:6px;opacity:.25}
+.ic-stack i{top:16px;opacity:.55;display:block}
+.ic-stack::after{top:26px}
+.ic-doc{position:absolute;inset:3px 8px;border:2.5px solid var(--ink);border-radius:5px}
+.ic-doc::before{content:"";position:absolute;left:5px;right:5px;top:5px;height:3px;background:var(--muted);border-radius:2px}
+.ic-doc::after{content:"";position:absolute;left:50%;bottom:4px;transform:translateX(-50%);
+  width:0;height:0;border:6px solid transparent;border-top:9px solid var(--ink)}
+/* privacy band */
+.band{background:var(--card)}
+.pcols{display:grid;gap:16px}
+@media(min-width:860px){.pcols{grid-template-columns:repeat(3,1fr);gap:24px}}
+.pcol{background:var(--canvas);border-radius:var(--r-lg);padding:28px;border:1px solid var(--hairline)}
+.pcol h3{font-size:16px;margin-bottom:10px}
+.pcol p{color:var(--body);font-size:15px}
+.band-link{display:inline-block;margin-top:32px;font-weight:600;font-size:15px;color:var(--ink)}
+/* pricing */
+.plans{display:grid;gap:16px;max-width:820px}
+@media(min-width:820px){.plans{grid-template-columns:1fr 1.1fr;gap:24px}}
+.plan{border:1px solid var(--hairline);border-radius:var(--r-xl);padding:32px;background:var(--canvas);display:flex;flex-direction:column}
+.plan.featured{background:var(--dark);color:var(--on-dark);border-color:var(--dark)}
+.plan-top{display:flex;align-items:center;gap:10px}
+.plan h3{font-size:20px;letter-spacing:-.01em}
+.badge{font-size:12px;font-weight:600;border-radius:999px;padding:4px 11px;background:var(--dark-el);
+  color:#fff;border:1px solid #333}
+.price{font-size:42px;font-weight:600;letter-spacing:-.03em;line-height:1;margin-top:20px}
+.term{margin-top:8px;font-size:14px;color:var(--muted)}
+.featured .term{color:var(--on-dark-soft)}
+.feats{list-style:none;margin:24px 0 28px;padding:0;display:grid;gap:11px;font-size:15px;color:var(--body)}
+.featured .feats{color:#d4d4d8}
+.feats li{display:flex;gap:10px;align-items:flex-start}
+.feats li::before{content:"✓";font-weight:700;color:var(--success);flex:none}
+.featured .feats li::before{color:#34d399}
+.plan .btn{margin-top:auto}
+.btn-invert{background:#fff;color:var(--ink)}
+.plan-note{margin-top:14px;font-size:12px;color:var(--muted-soft)}
+.featured .plan-note{color:var(--on-dark-soft)}
+/* faq */
+.faq{max-width:720px}
+.faq details{border-bottom:1px solid var(--hairline)}
+.faq details:first-of-type{border-top:1px solid var(--hairline)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:19px 2px;font-weight:600;font-size:16px;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:20px;font-weight:400;color:var(--muted);flex:none;
+  transition:transform .18s ease}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .a{padding:0 2px 20px;color:var(--body);font-size:15px;max-width:60em}
+/* footer */
+.foot{background:var(--dark);color:var(--on-dark-soft);padding:60px 0 36px;margin-top:20px}
+.foot-grid{display:grid;gap:36px}
+@media(min-width:760px){.foot-grid{grid-template-columns:1.4fr 1fr}}
+.foot .brand{color:#fff}
+.foot .logo{background:#fff}
+.foot .logo::after{border-color:var(--dark)}
+.foot-tag{margin-top:14px;font-size:14px;max-width:30em}
+.foot-links{display:grid;gap:12px;font-size:14px;align-content:start}
+.foot-links a{color:#d4d4d8;text-decoration:none}
+.foot-links a:active{color:#fff}
+.foot-base{border-top:1px solid #262626;margin-top:44px;padding-top:22px;
+  display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-size:13px;color:#71717a}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="logo" aria-hidden="true"></span>Snappt</a>
+    <nav class="navlinks" aria-label="주요 메뉴">
+      <a href="#features" data-i18n="nav.features">기능</a>
+      <a href="#privacy" data-i18n="nav.privacy">프라이버시</a>
+      <a href="#pricing" data-i18n="nav.pricing">가격</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    <span class="grow"></span>
+    <div class="langs" role="group" aria-label="Language">
+      <button class="lang on" type="button" data-lang="ko" aria-pressed="true">KO</button>
+      <button class="lang" type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button class="lang" type="button" data-lang="ja" aria-pressed="false">JA</button>
+      <button class="lang" type="button" data-lang="zh" aria-pressed="false">中文</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow" data-i18n="hero.eyebrow">iOS용 슬라이드 스캐너</span>
+        <h1 data-i18n="hero.title">세미나의 모든 슬라이드를 조용히, 반듯하게</h1>
+        <p class="sub" data-i18n="hero.sub">스냅피티는 강의·세미나·컨퍼런스의 발표 슬라이드를 촬영과 동시에 자동으로 잘라 반듯하게 보정하고, PDF나 편집형 PowerPoint로 내보내는 iOS 앱입니다. 서버도 계정도 없습니다.</p>
+        <div class="cta-row">
+          <!-- TODO: 출시 후 실제 App Store URL로 교체하고 공식 App Store 배지 아트워크로 대체할 것 -->
+          <a class="btn btn-dark" href="#" title="TODO: App Store 링크" data-i18n="hero.cta.appstore">App Store에서 다운로드</a>
+          <a class="btn btn-ghost" href="#features" data-i18n="hero.cta.learn">기능 살펴보기</a>
+        </div>
+        <p class="hero-note" data-i18n="hero.note">무료 다운로드 · 계정 불필요 · 네트워크 통신 없음</p>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"></div>
+            <div class="hud"><span class="chip" data-i18n="mock.session">세션 · 오후 세미나</span></div>
+            <div class="viewfinder">
+              <div class="slide">
+                <div class="sl-t"></div>
+                <div class="sl-l w80"></div>
+                <div class="sl-l w62"></div>
+                <div class="sl-l w71"></div>
+                <div class="sl-chart">
+                  <div class="sl-b h40"></div><div class="sl-b h70"></div>
+                  <div class="sl-b h55"></div><div class="sl-b hi"></div>
+                </div>
+              </div>
+              <div class="fframe">
+                <span class="c tl"></span><span class="c tr"></span>
+                <span class="c bl"></span><span class="c br"></span>
+              </div>
+            </div>
+            <p class="vf-cap" data-i18n="mock.caption">촬영과 동시에 자동 크롭 + 원근 보정</p>
+            <div class="strip">
+              <span class="th"></span><span class="th"></span><span class="th on"></span>
+            </div>
+            <div class="shutter"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="features.title">열고, 맞추고, 찍으면 끝</h2>
+        <p data-i18n="features.sub">발표를 방해하지 않는 촬영부터 자료화까지, 전 과정이 기기 안에서 끝납니다.</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="icon" aria-hidden="true"><span class="ic-frame"></span></div>
+          <h3 data-i18n="f1.title">자동 반듯 촬영</h3>
+          <p data-i18n="f1.body">가이드 프레임에 슬라이드를 맞추고 찍으면, 촬영과 동시에 슬라이드만 잘라내고 원근을 보정해 반듯하게 저장합니다. 플래시와 토치는 항상 꺼짐 — 강의 흐름을 방해하지 않습니다.</p>
+        </div>
+        <div class="card">
+          <div class="icon ic-stack" aria-hidden="true"><i></i></div>
+          <h3 data-i18n="f2.title">세션 정리·보정</h3>
+          <p data-i18n="f2.body">촬영본은 이름을 붙인 세션 단위로 정리됩니다. 흐린 컷은 선명도 점수로 표시되어 바로 다시 찍을 수 있고, 순서 바꾸기와 삭제로 세션을 깔끔하게 다듬을 수 있습니다.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true"><span class="ic-doc"></span></div>
+          <h3 data-i18n="f3.title">PDF·편집형 PPT 내보내기</h3>
+          <p data-i18n="f3.body">검토를 마친 세션은 PDF로 내보냅니다. Premium에서는 텍스트를 편집 가능한 요소로 다시 그린 편집형 PowerPoint까지 — 한국어·영어 텍스트 인식 전부 기기 안에서 처리됩니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRIVACY BAND ============ -->
+  <section class="section band" id="privacy">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="pb.title">당신의 슬라이드는 기기 밖으로 나가지 않습니다</h2>
+        <p data-i18n="pb.sub">스냅피티는 수집하는 개인정보가 없습니다. 스토어 개인정보 표기 기준 ‘수집 데이터 없음’.</p>
+      </div>
+      <div class="pcols">
+        <div class="pcol">
+          <h3 data-i18n="pb1.title">무서버 · 무계정</h3>
+          <p data-i18n="pb1.body">서버를 운영하지 않고 로그인도 없습니다. 이름·이메일·위치·광고 ID를 수집하지 않으며, 분석 도구·광고 SDK·크래시 리포터도 없습니다.</p>
+        </div>
+        <div class="pcol">
+          <h3 data-i18n="pb2.title">온디바이스 암호화</h3>
+          <p data-i18n="pb2.body">촬영물은 카메라 롤이 아닌 앱 전용 영역에 AES-256-GCM으로 암호화되어 저장됩니다. 암호화 키는 iOS Keychain이 보관합니다.</p>
+        </div>
+        <div class="pcol">
+          <h3 data-i18n="pb3.title">온디바이스 처리</h3>
+          <p data-i18n="pb3.body">자동 보정, PDF 변환, 한국어·영어 텍스트 인식(iOS Vision)까지 전부 기기 안에서 처리됩니다. 삭제도 홈 화면에서 한 번에 끝납니다.</p>
+        </div>
+      </div>
+      <a class="band-link" href="privacy.html" data-i18n="pb.link">개인정보 처리방침 전문 보기 →</a>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="pr.title">구독은 없습니다</h2>
+        <p data-i18n="pr.sub">핵심 기능은 무료, Premium은 한 번 결제로 평생 사용합니다.</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <div class="plan-top"><h3 data-i18n="free.name">무료</h3></div>
+          <p class="price">₩0</p>
+          <p class="term" data-i18n="free.tag">핵심 흐름 전부 포함</p>
+          <ul class="feats">
+            <li data-i18n="free.f1">자동 반듯 촬영 · 무제한</li>
+            <li data-i18n="free.f2">세션 정리 · 흐림 감지</li>
+            <li data-i18n="free.f3">PDF 내보내기</li>
+            <li data-i18n="free.f4">행사 QR 정책 지원</li>
+          </ul>
+          <!-- TODO: 출시 후 실제 App Store URL로 교체 -->
+          <a class="btn btn-ghost" href="#" title="TODO: App Store 링크" data-i18n="free.cta">무료로 시작하기</a>
+        </div>
+        <div class="plan featured">
+          <div class="plan-top">
+            <h3>Premium</h3>
+            <span class="badge" data-i18n="prem.badge">구독 아님</span>
+          </div>
+          <p class="price">₩19,900</p>
+          <p class="term" data-i18n="prem.term">평생 이용 · 1회 결제 · 자동 갱신 없음</p>
+          <ul class="feats">
+            <li data-i18n="prem.f1">편집형 PowerPoint 내보내기</li>
+            <li data-i18n="prem.f2">텍스트를 편집 가능한 요소로 재구성</li>
+            <li data-i18n="prem.f3">한국어·영어 온디바이스 OCR</li>
+            <li data-i18n="prem.f4">무료 기능 전부 포함</li>
+          </ul>
+          <a class="btn btn-invert" href="#" title="TODO: App Store 링크" data-i18n="prem.cta">앱에서 잠금 해제</a>
+          <p class="plan-note" data-i18n="prem.note">표시 가격은 대한민국 App Store 기준이며 국가별로 다를 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="faq.title">자주 묻는 질문</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary data-i18n="q1">정말 아무 데이터도 수집하지 않나요?</summary>
+          <p class="a" data-i18n="a1">네. 스냅피티는 서버가 없고 네트워크로 사용자 데이터를 전송하지 않습니다. 촬영물과 세션 정보는 기기 안 앱 전용 영역에 암호화되어 저장되며, 분석·광고·크래시 리포터 SDK도 포함하지 않습니다. 앱을 삭제하면 데이터와 키가 함께 제거됩니다.</p>
+        </details>
+        <details>
+          <summary data-i18n="q2">‘행사 QR 정책’이 무엇인가요?</summary>
+          <p class="a" data-i18n="a2">일부 행사 주최자는 촬영을 제한하거나 차단하고 싶어 합니다. 주최자가 발급받은 정책 QR이 행사장에 게시된 경우, 앱 홈의 ‘행사 QR 스캔’으로 인식하면 Ed25519 서명을 기기 안에서 검증한 뒤 제한(예: 세션당 N장 또는 촬영 차단)이 적용됩니다. 정책에는 적용 기간이 서명되어 포함되며 기간이 지나면 자동으로 무효화됩니다. QR이 없는 일반 세미나·강의에서는 그냥 촬영하면 됩니다.</p>
+        </details>
+        <details>
+          <summary data-i18n="q3">정말 구독이 아닌가요?</summary>
+          <p class="a" data-i18n="a3">아닙니다. Premium은 App Store 1회 결제(₩19,900)로 평생 사용하는 잠금 해제이며, 자동 갱신이나 추가 결제가 없습니다. 촬영·정리·PDF 내보내기 등 무료 기능은 계속 무료입니다.</p>
+        </details>
+        <details>
+          <summary data-i18n="q4">촬영음을 완전히 끌 수 있나요?</summary>
+          <p class="a" data-i18n="a4">스냅피티는 플래시와 토치를 항상 끄고, 촬영음 끄기를 기기에 요청합니다. 다만 촬영음은 기기 제조사와 판매 지역 정책을 따르므로 모든 기기에서 완전한 무음을 보장하지는 않습니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ DARK FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top"><span class="logo" aria-hidden="true"></span>Snappt</a>
+        <p class="foot-tag" data-i18n="ft.tagline">세미나·강의를 담는 조용한 슬라이드 스캐너. 서버 없이, 계정 없이, 기기 안에서.</p>
+      </div>
+      <nav class="foot-links" aria-label="푸터 링크">
+        <a href="privacy.html" data-i18n="ft.privacy">개인정보 처리방침</a>
+        <!-- TODO: 실제 문의 이메일로 교체 -->
+        <a href="mailto:contact@snappt.example" data-i18n="ft.contact">문의하기</a>
+        <!-- TODO: 실제 주최자 정책 문의 이메일로 교체 -->
+        <a href="mailto:policy@snappt.example" data-i18n="ft.organizer">행사 주최자 정책 문의</a>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 스냅피티 (Snappt)</span>
+      <span data-i18n="ft.note">스냅피티 앱은 네트워크 통신이 없습니다. 이 웹사이트도 쿠키를 사용하지 않습니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var TITLES={
+ ko:"스냅피티 (Snappt) — 세미나 슬라이드를 조용히, 반듯하게",
+ en:"Snappt — Capture seminar slides, straight and silent",
+ ja:"Snappt — セミナーのスライドを静かに、まっすぐ",
+ zh:"Snappt — 安静捕捉研讨会幻灯片，自动摆正"};
+var HTML_LANG={ko:"ko",en:"en",ja:"ja",zh:"zh-Hans"};
+var D={
+en:{
+ "nav.features":"Features","nav.privacy":"Privacy","nav.pricing":"Pricing","nav.faq":"FAQ",
+ "hero.eyebrow":"Slide scanner for iOS",
+ "hero.title":"Every slide from the seminar. Straight. Silent. Yours.",
+ "hero.sub":"Snappt is an iOS app that captures presentation slides at lectures, seminars and conferences, auto-crops and corrects perspective the moment you shoot, and exports PDF or editable PowerPoint. No server, no account.",
+ "hero.cta.appstore":"Download on the App Store","hero.cta.learn":"See the features",
+ "hero.note":"Free download · No account · No network traffic",
+ "mock.session":"Session · Afternoon seminar","mock.caption":"Auto-crop + perspective fix at capture",
+ "features.title":"Open. Frame. Shoot. Done.",
+ "features.sub":"From distraction-free capture to finished documents, the whole pipeline runs on your phone.",
+ "f1.title":"Auto-straight capture",
+ "f1.body":"Line the slide up in the guide frame and shoot — Snappt crops just the slide and corrects perspective the instant you capture. Flash and torch stay off, so the lecture is never disturbed.",
+ "f2.title":"Organize and refine",
+ "f2.body":"Captures are grouped into named sessions. Blurry shots are flagged with a sharpness score so you can retake them on the spot, and reordering and deleting keep each session tidy.",
+ "f3.title":"Export PDF and editable PPT",
+ "f3.body":"Export finished sessions as PDF. With Premium, get editable PowerPoint with text rebuilt as real, editable elements — Korean and English OCR runs entirely on your device.",
+ "pb.title":"Your slides never leave your device",
+ "pb.sub":"Snappt collects no personal data. Store privacy label: Data Not Collected.",
+ "pb1.title":"No server, no account",
+ "pb1.body":"There is no server and no sign-in. Snappt never collects your name, email, location or advertising ID, and ships without analytics, ad SDKs or crash reporters.",
+ "pb2.title":"On-device encryption",
+ "pb2.body":"Captures are stored AES-256-GCM encrypted in the app's private area — never in your camera roll. The encryption key lives in the iOS Keychain.",
+ "pb3.title":"On-device processing",
+ "pb3.body":"Straightening, PDF conversion and Korean/English text recognition (iOS Vision) all happen on your device. One tap on the Home screen deletes everything.",
+ "pb.link":"Read the full privacy policy →",
+ "pr.title":"No subscription. Ever.",
+ "pr.sub":"The core is free. Premium is one payment, yours for life.",
+ "free.name":"Free","free.tag":"The complete core flow",
+ "free.f1":"Auto-straight capture, unlimited","free.f2":"Session organizing and blur detection",
+ "free.f3":"PDF export","free.f4":"Event QR policy support",
+ "free.cta":"Start for free",
+ "prem.badge":"Not a subscription","prem.term":"Lifetime · one-time purchase · no renewals",
+ "prem.f1":"Editable PowerPoint export","prem.f2":"Text rebuilt as editable elements",
+ "prem.f3":"Korean and English on-device OCR","prem.f4":"Everything in Free",
+ "prem.cta":"Unlock in the app",
+ "prem.note":"Price shown is for the South Korean App Store and may vary by region.",
+ "faq.title":"Frequently asked questions",
+ "q1":"Do you really collect no data at all?",
+ "a1":"Really — none. Snappt has no server and sends no user data over the network. Captures and session data are stored encrypted in the app's private area on your device, and the app ships without analytics, ads or crash-reporter SDKs. Deleting the app removes the data and keys with it.",
+ "q2":"What is the event QR policy?",
+ "a2":"Some event organizers want to limit or block capture. If an organizer has posted an official policy QR at the venue, scanning it from the app's Home screen verifies its Ed25519 signature on your device and applies the limit (for example, N shots per session, or a full block). The validity period is signed into the policy, so it expires automatically. At ordinary seminars and lectures with no QR, you simply shoot.",
+ "q3":"Is it really not a subscription?",
+ "a3":"It is not. Premium is a single App Store purchase (₩19,900) that unlocks the feature for life — no auto-renewal, no further charges. The free features (capture, organizing, PDF export) stay free.",
+ "q4":"Can the shutter sound be fully silenced?",
+ "a4":"Snappt keeps flash and torch off at all times and asks the device to mute the shutter sound. The shutter sound itself follows the device maker's and sales region's policy, so complete silence cannot be guaranteed on every device.",
+ "ft.tagline":"The quiet slide scanner for seminars and lectures. No server, no account — everything on your device.",
+ "ft.privacy":"Privacy Policy","ft.contact":"Contact",
+ "ft.organizer":"Event organizer policy requests",
+ "ft.note":"The Snappt app makes no network calls. This website sets no cookies either."
+},
+ja:{
+ "nav.features":"機能","nav.privacy":"プライバシー","nav.pricing":"価格","nav.faq":"FAQ",
+ "hero.eyebrow":"iOS向けスライドスキャナー",
+ "hero.title":"セミナーのすべてのスライドを、静かにまっすぐ。",
+ "hero.sub":"Snapptは、講義・セミナー・カンファレンスの発表スライドを撮影と同時に自動で切り抜き、遠近を補正してまっすぐ保存し、PDFや編集可能なPowerPointに書き出すiOSアプリです。サーバーもアカウントも不要です。",
+ "hero.cta.appstore":"App Storeでダウンロード","hero.cta.learn":"機能を見る",
+ "hero.note":"無料ダウンロード · アカウント不要 · 通信なし",
+ "mock.session":"セッション · 午後のセミナー","mock.caption":"撮影と同時に自動切り抜き＋遠近補正",
+ "features.title":"開いて、合わせて、撮るだけです。",
+ "features.sub":"発表を妨げない撮影から資料化まで、すべて端末内で完結します。",
+ "f1.title":"自動でまっすぐ撮影",
+ "f1.body":"ガイド枠にスライドを合わせて撮影すると、その瞬間にスライドだけを切り抜き、遠近を補正してまっすぐ保存します。フラッシュとライトは常にオフ。講義の流れを妨げません。",
+ "f2.title":"セッション整理・補正",
+ "f2.body":"撮影データは名前を付けたセッション単位で整理されます。ぶれたカットは鮮明度スコアで表示され、その場で撮り直せます。並べ替えと削除でセッションをきれいに整えられます。",
+ "f3.title":"PDF・編集可能PPT書き出し",
+ "f3.body":"確認を終えたセッションはPDFに書き出せます。Premiumでは、テキストを編集可能な要素として再構成した編集可能PowerPointにも対応。韓国語・英語の文字認識まで、すべて端末内で処理します。",
+ "pb.title":"スライドは端末の外に出ません",
+ "pb.sub":"Snapptは個人情報を一切収集しません。ストアのプライバシー表示は「データ収集なし」です。",
+ "pb1.title":"サーバーなし・アカウントなし",
+ "pb1.body":"サーバーを運用せず、ログインもありません。氏名・メール・位置情報・広告IDを収集せず、分析ツール・広告SDK・クラッシュレポーターも含まれていません。",
+ "pb2.title":"端末内で暗号化",
+ "pb2.body":"撮影データはカメラロールではなく、アプリ専用領域にAES-256-GCMで暗号化して保存されます。暗号鍵はiOSキーチェーンが保管します。",
+ "pb3.title":"端末内で処理",
+ "pb3.body":"自動補正、PDF変換、韓国語・英語の文字認識(iOS Vision)まで、すべて端末内で処理されます。削除もホーム画面からワンタップで完了します。",
+ "pb.link":"プライバシーポリシー全文を見る →",
+ "pr.title":"サブスクリプションはありません",
+ "pr.sub":"基本機能は無料。Premiumは一度の購入で、永久にご利用いただけます。",
+ "free.name":"無料","free.tag":"基本フローをすべて収録",
+ "free.f1":"自動まっすぐ撮影 · 無制限","free.f2":"セッション整理 · ぶれ検出",
+ "free.f3":"PDF書き出し","free.f4":"イベントQRポリシー対応",
+ "free.cta":"無料ではじめる",
+ "prem.badge":"サブスクではありません","prem.term":"買い切り · 1回のみのお支払い · 自動更新なし",
+ "prem.f1":"編集可能PowerPoint書き出し","prem.f2":"テキストを編集可能な要素として再構成",
+ "prem.f3":"韓国語・英語の端末内OCR","prem.f4":"無料機能もすべて含む",
+ "prem.cta":"アプリ内で購入",
+ "prem.note":"表示価格は韓国App Storeのものです。地域により異なる場合があります。",
+ "faq.title":"よくあるご質問",
+ "q1":"本当に何のデータも収集しないのですか？",
+ "a1":"はい。Snapptにはサーバーがなく、ユーザーデータをネットワークに送信しません。撮影データとセッション情報は端末内のアプリ専用領域に暗号化して保存され、分析・広告・クラッシュレポートのSDKも含まれていません。アプリを削除すると、データと鍵も一緒に消去されます。",
+ "q2":"「イベントQRポリシー」とは何ですか？",
+ "a2":"一部のイベント主催者は、撮影を制限またはブロックしたい場合があります。主催者が発行した公式ポリシーQRが会場に掲示されている場合、アプリのホーム画面からスキャンすると、Ed25519署名を端末内で検証したうえで制限（例：セッションあたりN枚、または撮影ブロック）が適用されます。有効期間はポリシーに署名として含まれており、期間が過ぎると自動的に無効になります。QRのない通常のセミナーや講義では、そのまま撮影していただけます。",
+ "q3":"本当にサブスクリプションではないのですか？",
+ "a3":"はい、違います。PremiumはApp Storeでの1回のお支払い（₩19,900）で永久にご利用いただける買い切りで、自動更新や追加課金はありません。撮影・整理・PDF書き出しなどの無料機能は、これからも無料です。",
+ "q4":"シャッター音は完全に消せますか？",
+ "a4":"Snapptはフラッシュとライトを常にオフにし、シャッター音のミュートを端末に要求します。ただしシャッター音は端末メーカーと販売地域のポリシーに従うため、すべての端末で完全な無音を保証するものではありません。",
+ "ft.tagline":"セミナー・講義のための静かなスライドスキャナー。サーバーなし、アカウントなし、すべて端末内で。",
+ "ft.privacy":"プライバシーポリシー","ft.contact":"お問い合わせ",
+ "ft.organizer":"イベント主催者のポリシー申請",
+ "ft.note":"Snapptアプリはネットワーク通信を行いません。このウェブサイトもCookieを使用しません。"
+},
+zh:{
+ "nav.features":"功能","nav.privacy":"隐私","nav.pricing":"价格","nav.faq":"常见问题",
+ "hero.eyebrow":"iOS 幻灯片扫描应用",
+ "hero.title":"安静地留下研讨会上的每一页幻灯片，自动摆正。",
+ "hero.sub":"Snappt 是一款 iOS 应用：在讲座、研讨会和会议现场拍摄演示幻灯片，拍摄瞬间自动裁剪并校正透视，可导出 PDF 或可编辑的 PowerPoint。无服务器，无需账户。",
+ "hero.cta.appstore":"在 App Store 下载","hero.cta.learn":"了解功能",
+ "hero.note":"免费下载 · 无需账户 · 无网络传输",
+ "mock.session":"会话 · 下午研讨会","mock.caption":"拍摄即自动裁剪并校正透视",
+ "features.title":"打开、对准、拍摄，就这么简单。",
+ "features.sub":"从不打扰演讲的拍摄到成品文档，全流程都在您的手机上完成。",
+ "f1.title":"自动摆正拍摄",
+ "f1.body":"将幻灯片对准取景框并拍摄，Snappt 会在拍摄瞬间只裁剪出幻灯片并校正透视，摆正保存。闪光灯和手电筒始终关闭，绝不打扰讲座进行。",
+ "f2.title":"会话整理与修正",
+ "f2.body":"拍摄内容按自定义命名的会话自动归组。模糊的照片会以清晰度评分标出，方便当场重拍；通过排序和删除，让每个会话保持整洁。",
+ "f3.title":"导出 PDF 与可编辑 PPT",
+ "f3.body":"审阅完成的会话可导出为 PDF。升级 Premium 后，还可导出将文字重建为可编辑元素的 PowerPoint——韩语和英语文字识别全部在设备端完成。",
+ "pb.title":"您的幻灯片绝不离开设备",
+ "pb.sub":"Snappt 不收集任何个人信息。商店隐私标签为“不收集数据”。",
+ "pb1.title":"无服务器 · 无账户",
+ "pb1.body":"不运营服务器，也无需登录。不收集姓名、邮箱、位置或广告 ID，应用中不含分析工具、广告 SDK 或崩溃报告组件。",
+ "pb2.title":"设备端加密",
+ "pb2.body":"拍摄内容以 AES-256-GCM 加密保存在应用专属区域，而非相册。加密密钥由 iOS 钥匙串保管。",
+ "pb3.title":"全部本地处理",
+ "pb3.body":"自动校正、PDF 转换、韩英文字识别（iOS Vision）全部在设备端完成。在主屏幕上一键即可删除全部数据。",
+ "pb.link":"查看完整隐私政策 →",
+ "pr.title":"没有订阅，永远没有",
+ "pr.sub":"核心功能免费，Premium 一次付费，终身使用。",
+ "free.name":"免费","free.tag":"涵盖全部核心流程",
+ "free.f1":"自动摆正拍摄 · 不限张数","free.f2":"会话整理 · 模糊检测",
+ "free.f3":"导出 PDF","free.f4":"支持活动 QR 政策",
+ "free.cta":"免费开始",
+ "prem.badge":"非订阅","prem.term":"终身使用 · 一次性付费 · 无自动续费",
+ "prem.f1":"导出可编辑 PowerPoint","prem.f2":"文字重建为可编辑元素",
+ "prem.f3":"韩语与英语设备端 OCR","prem.f4":"包含全部免费功能",
+ "prem.cta":"在应用内解锁",
+ "prem.note":"所示价格为韩国 App Store 定价，各地区可能有所不同。",
+ "faq.title":"常见问题",
+ "q1":"真的不收集任何数据吗？",
+ "a1":"是的。Snappt 没有服务器，不会通过网络传输任何用户数据。拍摄内容与会话信息均加密保存在设备内的应用专属区域，应用中也不含分析、广告或崩溃报告 SDK。删除应用时，数据和密钥会一并清除。",
+ "q2":"什么是“活动 QR 政策”？",
+ "a2":"部分活动主办方希望限制或禁止拍摄。若主办方在现场张贴了官方政策 QR，在应用主屏幕扫描后，设备会在本地验证其 Ed25519 签名，然后应用相应限制（例如每场限拍 N 张，或完全禁止拍摄）。有效期已签名写入政策，到期自动失效。在没有 QR 的普通研讨会和课堂上，直接拍摄即可。",
+ "q3":"真的不是订阅吗？",
+ "a3":"不是订阅。Premium 是 App Store 一次性付费（₩19,900）的终身解锁，没有自动续费，也没有后续收费。拍摄、整理、PDF 导出等免费功能将一直免费。",
+ "q4":"快门声可以完全关闭吗？",
+ "a4":"Snappt 始终关闭闪光灯和手电筒，并向设备请求关闭快门声。但快门声最终取决于设备厂商与销售地区的政策，因此无法保证在所有设备上完全静音。",
+ "ft.tagline":"为研讨会与课堂而生的安静幻灯片扫描应用。无服务器，无账户，一切都在您的设备上。",
+ "ft.privacy":"隐私政策","ft.contact":"联系我们",
+ "ft.organizer":"活动主办方政策申请",
+ "ft.note":"Snappt 应用不进行任何网络通信。本网站同样不使用 Cookie。"
+}};
+var els=document.querySelectorAll("[data-i18n]");
+var ko={};
+els.forEach(function(el){ko[el.getAttribute("data-i18n")]=el.textContent;});
+D.ko=ko;
+function norm(x){
+ x=String(x||"").toLowerCase();
+ if(x.indexOf("zh")===0)return "zh";
+ x=x.slice(0,2);
+ return (x==="ko"||x==="en"||x==="ja")?x:"";
+}
+function setLang(l){
+ if(!D[l])l="ko";
+ els.forEach(function(el){
+  var k=el.getAttribute("data-i18n");
+  var v=D[l][k];
+  if(v==null)v=ko[k];
+  if(v!=null)el.textContent=v;
+ });
+ document.documentElement.lang=HTML_LANG[l];
+ document.title=TITLES[l];
+ document.querySelectorAll(".lang").forEach(function(b){
+  var on=b.getAttribute("data-lang")===l;
+  b.classList.toggle("on",on);
+  b.setAttribute("aria-pressed",on?"true":"false");
+ });
+ try{localStorage.setItem("snappt-lang",l);}catch(e){}
+}
+document.querySelectorAll(".lang").forEach(function(b){
+ b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"));});
+});
+var q=norm(new URLSearchParams(location.search).get("lang"));
+var s="";
+try{s=norm(localStorage.getItem("snappt-lang"));}catch(e){}
+var init=q||s||"ko";
+if(init!=="ko")setLang(init);
+})();
+</script>
+</body>
+</html>
