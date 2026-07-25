@@ -303,7 +303,6 @@ a{color:inherit}
             <li data-i18n="free.f1">자동 반듯 촬영 · 무제한</li>
             <li data-i18n="free.f2">세션 정리 · 흐림 감지</li>
             <li data-i18n="free.f3">PDF 내보내기</li>
-            <li data-i18n="free.f4">행사 QR 정책 지원</li>
           </ul>
           <!-- TODO: 출시 후 실제 App Store URL로 교체 -->
           <a class="btn btn-ghost" href="#" title="TODO: App Store 링크" data-i18n="free.cta">무료로 시작하기</a>
@@ -340,8 +339,8 @@ a{color:inherit}
           <p class="a" data-i18n="a1">네. 스냅피티는 서버가 없고 네트워크로 사용자 데이터를 전송하지 않습니다. 촬영물과 세션 정보는 기기 안 앱 전용 영역에 암호화되어 저장되며, 분석·광고·크래시 리포터 SDK도 포함하지 않습니다. 앱을 삭제하면 데이터와 키가 함께 제거됩니다.</p>
         </details>
         <details>
-          <summary data-i18n="q2">‘행사 QR 정책’이 무엇인가요?</summary>
-          <p class="a" data-i18n="a2">일부 행사 주최자는 촬영을 제한하거나 차단하고 싶어 합니다. 주최자가 발급받은 정책 QR이 행사장에 게시된 경우, 앱 홈의 ‘행사 QR 스캔’으로 인식하면 Ed25519 서명을 기기 안에서 검증한 뒤 제한(예: 세션당 N장 또는 촬영 차단)이 적용됩니다. 정책에는 적용 기간이 서명되어 포함되며 기간이 지나면 자동으로 무효화됩니다. QR이 없는 일반 세미나·강의에서는 그냥 촬영하면 됩니다.</p>
+          <summary data-i18n="q2">촬영해도 되는지는 어떻게 확인하나요?</summary>
+          <p class="a" data-i18n="a2">확인은 사용자 몫입니다. 스냅피티는 촬영 권한을 대신 확인하거나 보증하지 않습니다. 행사와 발표자가 정한 촬영 정책을 먼저 확인하시고, 촬영이 금지된 자리에서는 사용하지 마세요. 담은 자료를 동의 없이 공유하거나 배포하지 마세요. 행사 주최자로서 특정 행사에서의 사용 제한을 원하시면 연락 주세요.</p>
         </details>
         <details>
           <summary data-i18n="q3">정말 구독이 아닌가요?</summary>
@@ -416,7 +415,7 @@ en:{
  "pr.sub":"The core is free. Premium is one payment, yours for life.",
  "free.name":"Free","free.tag":"The complete core flow",
  "free.f1":"Auto-straight capture, unlimited","free.f2":"Session organizing and blur detection",
- "free.f3":"PDF export","free.f4":"Event QR policy support",
+ "free.f3":"PDF export",
  "free.cta":"Start for free",
  "prem.badge":"Not a subscription","prem.term":"Lifetime · one-time purchase · no renewals",
  "prem.f1":"Editable PowerPoint export","prem.f2":"Text rebuilt as editable elements",
@@ -426,8 +425,8 @@ en:{
  "faq.title":"Frequently asked questions",
  "q1":"Do you really collect no data at all?",
  "a1":"Really — none. Snappt has no server and sends no user data over the network. Captures and session data are stored encrypted in the app's private area on your device, and the app ships without analytics, ads or crash-reporter SDKs. Deleting the app removes the data and keys with it.",
- "q2":"What is the event QR policy?",
- "a2":"Some event organizers want to limit or block capture. If an organizer has posted an official policy QR at the venue, scanning it from the app's Home screen verifies its Ed25519 signature on your device and applies the limit (for example, N shots per session, or a full block). The validity period is signed into the policy, so it expires automatically. At ordinary seminars and lectures with no QR, you simply shoot.",
+ "q2":"How do I know if capturing is allowed?",
+ "a2":"That is on you. Snappt does not verify or guarantee permission on your behalf. Check the event's and the speaker's capture policy first, and don't use it where capturing is prohibited. Don't share or redistribute what you capture without consent. If you organize an event and want use restricted there, get in touch.",
  "q3":"Is it really not a subscription?",
  "a3":"It is not. Premium is a single App Store purchase (₩19,900) that unlocks the feature for life — no auto-renewal, no further charges. The free features (capture, organizing, PDF export) stay free.",
  "q4":"Can the shutter sound be fully silenced?",
@@ -466,7 +465,7 @@ ja:{
  "pr.sub":"基本機能は無料。Premiumは一度の購入で、永久にご利用いただけます。",
  "free.name":"無料","free.tag":"基本フローをすべて収録",
  "free.f1":"自動まっすぐ撮影 · 無制限","free.f2":"セッション整理 · ぶれ検出",
- "free.f3":"PDF書き出し","free.f4":"イベントQRポリシー対応",
+ "free.f3":"PDF書き出し",
  "free.cta":"無料ではじめる",
  "prem.badge":"サブスクではありません","prem.term":"買い切り · 1回のみのお支払い · 自動更新なし",
  "prem.f1":"編集可能PowerPoint書き出し","prem.f2":"テキストを編集可能な要素として再構成",
@@ -476,8 +475,8 @@ ja:{
  "faq.title":"よくあるご質問",
  "q1":"本当に何のデータも収集しないのですか？",
  "a1":"はい。Snapptにはサーバーがなく、ユーザーデータをネットワークに送信しません。撮影データとセッション情報は端末内のアプリ専用領域に暗号化して保存され、分析・広告・クラッシュレポートのSDKも含まれていません。アプリを削除すると、データと鍵も一緒に消去されます。",
- "q2":"「イベントQRポリシー」とは何ですか？",
- "a2":"一部のイベント主催者は、撮影を制限またはブロックしたい場合があります。主催者が発行した公式ポリシーQRが会場に掲示されている場合、アプリのホーム画面からスキャンすると、Ed25519署名を端末内で検証したうえで制限（例：セッションあたりN枚、または撮影ブロック）が適用されます。有効期間はポリシーに署名として含まれており、期間が過ぎると自動的に無効になります。QRのない通常のセミナーや講義では、そのまま撮影していただけます。",
+ "q2":"撮影してよいかはどう確認しますか？",
+ "a2":"確認は利用者ご自身の責任です。Snapptは撮影の可否を代わりに確認・保証しません。イベントと登壇者が定めた撮影ポリシーを先にご確認いただき、撮影が禁止されている場では使用しないでください。撮影した資料を同意なく共有・配布しないでください。イベント主催者の方で特定のイベントでの利用制限をご希望の場合はご連絡ください。",
  "q3":"本当にサブスクリプションではないのですか？",
  "a3":"はい、違います。PremiumはApp Storeでの1回のお支払い（₩19,900）で永久にご利用いただける買い切りで、自動更新や追加課金はありません。撮影・整理・PDF書き出しなどの無料機能は、これからも無料です。",
  "q4":"シャッター音は完全に消せますか？",
@@ -516,7 +515,7 @@ zh:{
  "pr.sub":"核心功能免费，Premium 一次付费，终身使用。",
  "free.name":"免费","free.tag":"涵盖全部核心流程",
  "free.f1":"自动摆正拍摄 · 不限张数","free.f2":"会话整理 · 模糊检测",
- "free.f3":"导出 PDF","free.f4":"支持活动 QR 政策",
+ "free.f3":"导出 PDF",
  "free.cta":"免费开始",
  "prem.badge":"非订阅","prem.term":"终身使用 · 一次性付费 · 无自动续费",
  "prem.f1":"导出可编辑 PowerPoint","prem.f2":"文字重建为可编辑元素",
@@ -526,8 +525,8 @@ zh:{
  "faq.title":"常见问题",
  "q1":"真的不收集任何数据吗？",
  "a1":"是的。Snappt 没有服务器，不会通过网络传输任何用户数据。拍摄内容与会话信息均加密保存在设备内的应用专属区域，应用中也不含分析、广告或崩溃报告 SDK。删除应用时，数据和密钥会一并清除。",
- "q2":"什么是“活动 QR 政策”？",
- "a2":"部分活动主办方希望限制或禁止拍摄。若主办方在现场张贴了官方政策 QR，在应用主屏幕扫描后，设备会在本地验证其 Ed25519 签名，然后应用相应限制（例如每场限拍 N 张，或完全禁止拍摄）。有效期已签名写入政策，到期自动失效。在没有 QR 的普通研讨会和课堂上，直接拍摄即可。",
+ "q2":"如何确认是否可以拍摄？",
+ "a2":"这由您自行确认。Snappt 不会代您确认或担保拍摄权限。请先确认活动与演讲者的拍摄政策，禁止拍摄的场合请勿使用，未经同意请勿分享或散布所拍摄的资料。若您是活动主办方并希望限制在特定活动中的使用，请与我们联系。",
  "q3":"真的不是订阅吗？",
  "a3":"不是订阅。Premium 是 App Store 一次性付费（₩19,900）的终身解锁，没有自动续费，也没有后续收费。拍摄、整理、PDF 导出等免费功能将一直免费。",
  "q4":"快门声可以完全关闭吗？",
