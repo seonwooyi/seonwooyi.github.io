@@ -1,4 +1,4 @@
-# sperica-x.github.io
+# seonwooyi.github.io
 
 GitHub Pages user site.
 
