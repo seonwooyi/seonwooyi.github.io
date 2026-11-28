@@ -2,575 +2,1037 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>스냅피티 (Snappt) — 세미나 슬라이드를 조용히, 반듯하게</title>
-<meta name="description" content="세미나·강의의 발표 슬라이드를 촬영과 동시에 자동으로 잘라 반듯하게 보정하고, PDF·편집형 PowerPoint로 내보내는 iOS 앱. 무서버·무계정·온디바이스 암호화.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>스냅피티 (Snappt) — 인터넷 권한 없는 슬라이드 스캐너 · 편집형 PPT</title>
+<meta name="description" content="강의·컨퍼런스 슬라이드를 찍으면 자동으로 찾아 반듯하게 펴고, 글자를 인식해 PDF나 편집 가능한 PowerPoint로 만듭니다. 모든 처리는 기기 안에서 — 인터넷 권한 없음, 계정 없음, 데이터 수집 없음.">
+<link rel="canonical" href="https://seonwooyi.github.io/snappt/">
+<meta name="theme-color" content="#f7f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0b12" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<!-- Open Graph / Twitter. og.jpg is exported from assets/og.svg (most crawlers ignore SVG). Re-export og.jpg after editing og.svg. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Snappt">
+<meta property="og:url" content="https://seonwooyi.github.io/snappt/">
+<meta property="og:title" content="Snappt — 찍은 슬라이드는 기기 밖으로 나가지 않습니다">
+<meta property="og:description" content="슬라이드를 찍으면 반듯하게 펴서 편집 가능한 PPT·PDF로. 인터넷 권한 없음 · 계정 없음 · 데이터 수집 없음.">
+<meta property="og:image" content="https://seonwooyi.github.io/snappt/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Snappt: 찍은 슬라이드는 기기 밖으로 나가지 않습니다">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Snappt — 찍은 슬라이드는 기기 밖으로 나가지 않습니다">
+<meta name="twitter:description" content="슬라이드를 찍으면 반듯하게 펴서 편집 가능한 PPT·PDF로. 인터넷 권한 없음 · 계정 없음 · 데이터 수집 없음.">
+<meta name="twitter:image" content="https://seonwooyi.github.io/snappt/assets/og.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Snappt",
+  "alternateName": "스냅피티",
+  "url": "https://seonwooyi.github.io/snappt/",
+  "description": "Photograph presentation slides, auto-straighten them, recognise Korean/English/Japanese/Chinese text on-device and export PDF or editable PowerPoint. No internet permission, no account, no data collection.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Android",
+  "inLanguage": ["ko", "en"],
+  "image": "https://seonwooyi.github.io/snappt/assets/og.jpg",
+  "installUrl": "https://play.google.com/store/apps/details?id=com.snappt.app",
+  "offers": [
+    {"@type": "Offer", "name": "무료 (Free)", "price": "0", "priceCurrency": "KRW"},
+    {"@type": "Offer", "name": "Premium 월간 (Monthly)", "price": "4900", "priceCurrency": "KRW"},
+    {"@type": "Offer", "name": "Premium 평생 (Lifetime)", "price": "19000", "priceCurrency": "KRW"}
+  ]
+}
+</script>
+<script>document.documentElement.classList.add("js")</script>
 <style>
 :root{
-  --primary:#111111;--primary-active:#242424;--ink:#111111;--body:#374151;
-  --muted:#6b7280;--muted-soft:#898989;--hairline:#e5e7eb;--hairline-soft:#f3f4f6;
-  --canvas:#ffffff;--card:#f5f5f5;--soft:#f8f9fa;--dark:#101010;--dark-el:#1a1a1a;
-  --on-dark:#ffffff;--on-dark-soft:#a1a1aa;--success:#10b981;
-  --r-md:8px;--r-lg:12px;--r-xl:16px;
+  --bg:#f7f7fb;--surface:#ffffff;--surface2:#f0f1f7;--ink:#0d0f1a;--body:#363c4e;--muted:#596074;
+  --line:#e2e4ee;--line2:#d3d6e4;--accent:#4f46e5;--accent-ink:#4338ca;--accent-soft:rgba(79,70,229,.09);
+  --mint:#0b8f7c;--mint-soft:rgba(13,159,138,.11);--warn:#b45309;--bad:#b42318;
+  --btn:#0d0f1a;--btn-ink:#ffffff;
+  --a1:rgba(99,102,241,.20);--a2:rgba(20,184,166,.15);--a3:rgba(236,72,153,.09);
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 16px 40px -18px rgba(16,24,40,.22);
+  --shadow-lg:0 2px 4px rgba(16,24,40,.05),0 30px 70px -24px rgba(49,46,129,.35);
+  --r:18px;--maxw:1160px;--gut:clamp(16px,4vw,32px);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Roboto,"Helvetica Neue",sans-serif;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--canvas);color:var(--ink);
-  font:400 16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Hiragino Kaku Gothic ProN","Microsoft YaHei",Roboto,sans-serif;
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.15;margin:0}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0a0b12;--surface:#12141f;--surface2:#1a1d2b;--ink:#f2f3f9;--body:#c4c8d8;--muted:#9aa0b5;
+  --line:#242839;--line2:#30354a;--accent:#9497ff;--accent-ink:#b4b6ff;--accent-soft:rgba(148,151,255,.12);
+  --mint:#3dd6bd;--mint-soft:rgba(61,214,189,.12);--warn:#fbbf24;--bad:#f97066;
+  --btn:#f2f3f9;--btn-ink:#0a0b12;
+  --a1:rgba(99,102,241,.22);--a2:rgba(20,184,166,.13);--a3:rgba(236,72,153,.07);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 40px -18px rgba(0,0,0,.7);
+  --shadow-lg:0 2px 4px rgba(0,0,0,.4),0 30px 70px -24px rgba(0,0,0,.85);
+}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--body);font:400 clamp(15px,.95rem + .15vw,17px)/1.65 var(--font);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3{color:var(--ink);margin:0;line-height:1.2;letter-spacing:-.025em;font-weight:750}
 p{margin:0}
 a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-/* ---------- nav ---------- */
-.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--hairline-soft)}
-.nav{display:flex;align-items:center;gap:20px;height:60px}
-.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:18px;letter-spacing:-.02em}
-.logo{width:24px;height:24px;border-radius:7px;background:var(--primary);position:relative;flex:none}
-.logo::after{content:"";position:absolute;inset:6px;border:1.5px solid #fff;border-radius:2px;
-  -webkit-clip-path:polygon(0 0,35% 0,35% 35%,0 35%,0 100%,100% 100%,100% 65%,65% 65%,65% 0);
-  clip-path:polygon(0 0,35% 0,35% 35%,0 35%,0 100%,100% 100%,100% 65%,65% 65%,65% 0)}
-.navlinks{display:none;gap:22px;font-size:14px;font-weight:500;color:var(--body)}
-.navlinks a{text-decoration:none}
-@media(min-width:820px){.navlinks{display:flex}}
+img,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--btn);color:var(--btn-ink);padding:10px 14px;border-radius:10px}
+.skip:focus{top:12px}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px;border-radius:8px}
+.ico{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* aurora */
+.aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.aurora::before{content:"";position:absolute;inset:-25%;
+  background:radial-gradient(40% 35% at 18% 12%,var(--a1),transparent 70%),
+    radial-gradient(35% 30% at 85% 22%,var(--a2),transparent 70%),
+    radial-gradient(30% 30% at 60% 75%,var(--a3),transparent 70%);
+  animation:drift 28s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(4%,6%,0) rotate(8deg) scale(1.08)}}
+
+/* header */
+.site{position:sticky;top:0;z-index:30;background:var(--bg);background:color-mix(in srgb,var(--bg) 78%,transparent);
+  -webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.site.scrolled{border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;gap:clamp(8px,2vw,22px);height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:750;font-size:18px;color:var(--ink);letter-spacing:-.02em}
+.logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#6366f1,#14b8a6);position:relative;flex:none}
+.logo::before{content:"";position:absolute;inset:8px 6px;border:2.2px solid #fff;border-radius:2px}
+.navlinks{display:none;gap:22px;font-size:15px}
+.navlinks a{text-decoration:none;color:var(--muted)}
+.navlinks a:hover{color:var(--ink)}
 .grow{flex:1}
-.langs{display:flex;background:var(--soft);border-radius:999px;padding:4px;gap:2px}
-.lang{border:0;background:transparent;color:var(--muted);font:600 12px/1 inherit;
-  font-family:inherit;padding:7px 10px;border-radius:999px;cursor:pointer}
-.lang.on{background:var(--canvas);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-/* ---------- buttons ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 22px;
-  border-radius:var(--r-md);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
-.btn-dark{background:var(--primary);color:#fff}
-.btn-dark:active{background:var(--primary-active)}
-.btn-ghost{background:var(--canvas);color:var(--ink);border:1px solid var(--hairline)}
-/* ---------- hero ---------- */
-.hero{padding:64px 0 80px}
-.hero-grid{display:grid;gap:48px;align-items:center}
-@media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:32px}.hero{padding:88px 0 96px}}
-.eyebrow{display:inline-block;background:var(--card);border-radius:999px;padding:6px 14px;
-  font-size:13px;font-weight:600;color:var(--body);margin-bottom:20px}
-.hero h1{font-size:clamp(34px,5.4vw,54px);letter-spacing:-.03em;line-height:1.08}
-.hero .sub{margin-top:20px;color:var(--body);font-size:17px;max-width:33em}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.hero-note{margin-top:14px;color:var(--muted);font-size:13px}
-/* ---------- phone mock (pure CSS) ---------- */
-.hero-visual{display:flex;justify-content:center}
-.phone{width:272px;border-radius:42px;background:#0b0b0c;padding:10px;
-  border:1px solid #26262a;box-shadow:0 24px 60px rgba(0,0,0,.18)}
-.screen{background:#151517;border-radius:33px;padding:12px 12px 16px;display:flex;flex-direction:column;gap:10px}
-.notch{width:96px;height:24px;background:#0b0b0c;border-radius:999px;margin:2px auto 0;flex:none}
-.hud{display:flex;justify-content:center}
-.chip{font-size:11px;font-weight:600;color:#d4d4d8;background:rgba(255,255,255,.09);
-  border-radius:999px;padding:5px 11px}
-.viewfinder{position:relative;height:252px;border-radius:14px;overflow:hidden;
-  background:linear-gradient(160deg,#2c2c31 0%,#212125 55%,#19191c 100%)}
-.slide{position:absolute;left:50%;top:50%;width:76%;aspect-ratio:4/3;background:#fff;border-radius:4px;
-  transform:translate(-50%,-50%) perspective(520px) rotateY(-11deg) rotateZ(-4deg);
-  box-shadow:0 12px 28px rgba(0,0,0,.45);padding:9% 10%;display:flex;flex-direction:column;gap:7%}
-.sl-t{height:11%;width:68%;background:#111;border-radius:3px}
-.sl-l{height:6%;background:#d1d5db;border-radius:3px}
-.sl-l.w80{width:80%}.sl-l.w62{width:62%}.sl-l.w71{width:71%}
-.sl-chart{margin-top:auto;height:32%;display:flex;align-items:flex-end;gap:7%;padding:0 2%}
-.sl-b{flex:1;background:#9ca3af;border-radius:2px 2px 0 0}
-.sl-b.h40{height:40%}.sl-b.h70{height:70%}.sl-b.h55{height:55%}.sl-b.hi{height:95%;background:#111}
-.fframe{position:absolute;inset:7% 6%;pointer-events:none}
-.c{position:absolute;width:20px;height:20px;border:3px solid #fff}
-.c.tl{top:0;left:0;border-right:0;border-bottom:0;border-top-left-radius:5px}
-.c.tr{top:0;right:0;border-left:0;border-bottom:0;border-top-right-radius:5px}
-.c.bl{bottom:0;left:0;border-right:0;border-top:0;border-bottom-left-radius:5px}
-.c.br{bottom:0;right:0;border-left:0;border-top:0;border-bottom-right-radius:5px}
-.vf-cap{text-align:center;font-size:11px;color:var(--on-dark-soft)}
-.strip{display:flex;gap:8px;justify-content:center}
-.th{width:46px;height:34px;background:#fff;border-radius:4px;opacity:.55;position:relative;flex:none}
-.th::after{content:"";position:absolute;left:18%;right:18%;top:22%;height:14%;background:#111;border-radius:1px}
-.th::before{content:"";position:absolute;left:18%;right:30%;top:52%;height:9%;background:#d1d5db;border-radius:1px}
-.th.on{opacity:1;outline:2px solid #fff;outline-offset:1px}
-.shutter{width:52px;height:52px;border-radius:50%;background:#fff;margin:2px auto 0;flex:none;
-  box-shadow:inset 0 0 0 3px #151517,0 0 0 3px rgba(255,255,255,.85)}
-/* ---------- sections ---------- */
-.section{padding:76px 0}
-@media(min-width:900px){.section{padding:96px 0}}
-.sec-head{max-width:640px;margin-bottom:40px}
-.sec-head h2{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.025em}
-.sec-head p{margin-top:12px;color:var(--body)}
-/* feature cards */
-.cards{display:grid;gap:16px}
-@media(min-width:860px){.cards{grid-template-columns:repeat(3,1fr);gap:24px}}
-.card{background:var(--card);border-radius:var(--r-lg);padding:30px}
-.card h3{font-size:18px;margin:18px 0 10px}
-.card p{color:var(--body);font-size:15px}
-.icon{width:40px;height:40px;position:relative}
-.ic-frame{position:absolute;inset:4px;border:2.5px solid var(--ink);border-radius:6px}
-.ic-frame::before{content:"";position:absolute;inset:5px;border:2px solid var(--muted);border-radius:3px;transform:rotate(-7deg)}
-.ic-stack::before,.ic-stack::after,.ic-stack i{content:"";position:absolute;left:5px;right:5px;height:8px;border-radius:3px;background:var(--ink)}
-.ic-stack::before{top:6px;opacity:.25}
-.ic-stack i{top:16px;opacity:.55;display:block}
-.ic-stack::after{top:26px}
-.ic-doc{position:absolute;inset:3px 8px;border:2.5px solid var(--ink);border-radius:5px}
-.ic-doc::before{content:"";position:absolute;left:5px;right:5px;top:5px;height:3px;background:var(--muted);border-radius:2px}
-.ic-doc::after{content:"";position:absolute;left:50%;bottom:4px;transform:translateX(-50%);
-  width:0;height:0;border:6px solid transparent;border-top:9px solid var(--ink)}
-/* privacy band */
-.band{background:var(--card)}
-.pcols{display:grid;gap:16px}
-@media(min-width:860px){.pcols{grid-template-columns:repeat(3,1fr);gap:24px}}
-.pcol{background:var(--canvas);border-radius:var(--r-lg);padding:28px;border:1px solid var(--hairline)}
-.pcol h3{font-size:16px;margin-bottom:10px}
-.pcol p{color:var(--body);font-size:15px}
-.band-link{display:inline-block;margin-top:32px;font-weight:600;font-size:15px;color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:999px;padding:3px;background:var(--surface)}
+.seg button{border:0;background:none;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:650;color:var(--muted);cursor:pointer;min-width:38px}
+.seg button[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink)}
+.iconbtn{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);cursor:pointer;color:var(--ink)}
+.iconbtn:hover{border-color:var(--accent)}
+@media (min-width:880px){.navlinks{display:flex}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:14px;
+  font-weight:700;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-ghost{border-color:var(--line2);background:var(--surface);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--accent)}
+.play{background:var(--btn);color:var(--btn-ink);padding:8px 22px 8px 16px;min-height:60px;box-shadow:var(--shadow)}
+.play:hover{box-shadow:var(--shadow-lg)}
+.play .pi{width:30px;height:30px}
+.play span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:left}
+.play small{font-size:11.5px;font-weight:650;opacity:.78;letter-spacing:.02em}
+.play b{font-size:17px;font-weight:750}
+.soon{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:750;
+  background:linear-gradient(90deg,#6366f1,#14b8a6);color:#fff;vertical-align:1px}
+.ios{display:inline-flex;align-items:center;gap:8px;min-height:60px;padding:0 18px;border-radius:14px;border:1px dashed var(--line2);color:var(--muted);font-weight:650;font-size:15px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* sections */
+.section{padding:clamp(64px,9vw,120px) 0;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:750;letter-spacing:.04em;color:var(--accent-ink);
+  background:var(--accent-soft);padding:6px 12px;border-radius:999px}
+.eyebrow.mint{color:var(--mint);background:var(--mint-soft)}
+.head{max-width:720px;margin:0 auto clamp(36px,5vw,60px);text-align:center;display:grid;gap:14px;justify-items:center}
+.head h2{font-size:clamp(1.75rem,1.15rem + 2.6vw,3rem)}
+.head p{color:var(--muted);font-size:clamp(1rem,.95rem + .3vw,1.15rem)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,2.4vw,28px);box-shadow:var(--shadow)}
+.card h3{font-size:1.12rem;margin:14px 0 8px}
+.card p{color:var(--muted);font-size:.97em}
+.ic{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent-ink)}
+.ic .ico{width:24px;height:24px}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px;background:var(--accent-soft);color:var(--accent-ink)}
+.tag.dev{background:var(--mint-soft);color:var(--mint)}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.08s}.js .reveal.d2{transition-delay:.16s}.js .reveal.d3{transition-delay:.24s}
+
+/* hero */
+.hero{padding:clamp(28px,6vw,72px) 0 clamp(48px,7vw,96px)}
+.hero-grid{display:grid;gap:clamp(36px,5vw,64px);align-items:center}
+@media (min-width:960px){.hero-grid{grid-template-columns:1.15fr .85fr}}
+.hero h1{font-size:clamp(2rem,1.2rem + 3.2vw,3.45rem);line-height:1.1;letter-spacing:-.035em;margin:18px 0 20px;font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#6366f1,#14b8a6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:clamp(1.02rem,.95rem + .4vw,1.22rem);max-width:600px;margin-bottom:28px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 0 0;padding:0;list-style:none;font-size:14.5px;font-weight:650;color:var(--ink)}
+.trust li{display:flex;align-items:center;gap:7px}
+.trust .ico{color:var(--mint);width:18px;height:18px;stroke-width:2.4}
+.share-link{background:none;border:0;padding:6px 2px;color:var(--accent-ink);font-weight:700;cursor:pointer;display:inline-flex;gap:6px;align-items:center;text-decoration:underline;text-underline-offset:4px}
+
+/* phone mock */
+.stage{position:relative;display:grid;place-items:center;padding:10px 0 20px}
+.phone{position:relative;width:clamp(232px,62vw,300px);aspect-ratio:9/18.6;border-radius:44px;padding:10px;
+  background:linear-gradient(160deg,#2b2f3d,#0b0c12);box-shadow:var(--shadow-lg),inset 0 0 0 1.5px rgba(255,255,255,.12)}
+.screen{position:relative;height:100%;border-radius:35px;overflow:hidden;background:#06070b;display:flex;flex-direction:column;color:#fff;font-size:11px}
+.pill{position:absolute;top:9px;left:50%;width:30%;height:22px;margin-left:-15%;border-radius:20px;background:#000;z-index:3}
+.hud{display:flex;justify-content:space-between;align-items:center;padding:40px 14px 8px;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.12);font-weight:650;font-size:10px;white-space:nowrap}
+.chip i{width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.25);animation:blink 1.6s ease-in-out infinite}
+.chip.off{background:rgba(20,184,166,.18);color:#99f6e4}
+@keyframes blink{50%{opacity:.35}}
+.vf{position:relative;flex:1;margin:0 8px;border-radius:18px;overflow:hidden;container-type:inline-size;
+  background:radial-gradient(60% 45% at 50% 42%,#2a2f45 0%,#12141d 70%),#0d0e14}
+.vf::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-6%;height:24%;
+  background:radial-gradient(14% 60% at 12% 100%,#05060a 60%,transparent 62%),radial-gradient(13% 55% at 38% 100%,#05060a 60%,transparent 62%),
+  radial-gradient(14% 62% at 64% 100%,#05060a 60%,transparent 62%),radial-gradient(13% 56% at 90% 100%,#05060a 60%,transparent 62%)}
+.slide-pos{position:absolute;left:7%;right:7%;top:24%;perspective:520px}
+.slide{position:relative;aspect-ratio:16/10;background:#fbfaf7;border-radius:3px;padding:6cqw 7cqw;color:#1f2937;
+  transform-origin:50% 50%;animation:straighten 9s cubic-bezier(.6,.05,.25,1) infinite;
+  box-shadow:0 0 40px rgba(180,190,255,.18)}
+.slide::before{content:"";position:absolute;inset:-2px;border:2px solid #818cf8;border-radius:4px;opacity:0;animation:frame 9s infinite}
+.sl-art{position:absolute;right:7cqw;bottom:8cqw;display:flex;align-items:flex-end;gap:1.6cqw;height:22cqw}
+.sl-art i{display:block;width:4.5cqw;border-radius:1px}
+.sl-art i:nth-child(1){height:45%;background:#818cf8}.sl-art i:nth-child(2){height:80%;background:#14b8a6}.sl-art i:nth-child(3){height:60%;background:#818cf8}.sl-art i:nth-child(4){height:100%;background:#f59e0b}
+.ln{position:relative;display:block;width:max-content;max-width:60cqw;margin-bottom:2.6cqw;font-size:4.6cqw;line-height:1.25;font-weight:600;color:#374151}
+.ln.t{font-size:6cqw;font-weight:800;color:#1e2a78;margin-bottom:4cqw;max-width:72cqw}
+.ln.o{color:#c2410c}
+.ln .tx{display:inline-block;animation:crisp 9s infinite}
+.ln::after{content:"";position:absolute;inset:-1.2cqw -1.8cqw;border:1.5px dashed #6366f1;border-radius:3px;background:rgba(99,102,241,.07);opacity:0;animation:box 9s infinite}
+.ln:nth-of-type(2)::after{animation-delay:.15s}.ln:nth-of-type(3)::after{animation-delay:.3s}.ln:nth-of-type(4)::after{animation-delay:.45s}
+.ln.t .tx::after{content:"";display:inline-block;width:2px;height:.9em;margin-left:2px;vertical-align:-.1em;background:#4f46e5;opacity:0;animation:caret 9s steps(1) infinite}
+.h{position:absolute;width:11px;height:11px;margin:-5.5px;border-radius:3px;background:#a5b4fc;border:2px solid #4f46e5;opacity:0;animation:handle 9s infinite;z-index:2}
+.h.a{left:0;top:0}.h.b{left:100%;top:0}.h.c{left:0;top:100%}.h.d{left:100%;top:100%}
+.scan{position:absolute;left:0;right:0;height:16%;top:0;background:linear-gradient(180deg,transparent,rgba(129,140,248,.45),transparent);opacity:0;animation:scan 9s infinite;pointer-events:none}
+.status{position:absolute;left:0;right:0;bottom:9%;display:grid;justify-items:center;z-index:2}
+.status span{grid-area:1/1;padding:5px 10px;border-radius:999px;background:rgba(10,11,18,.78);font-weight:650;font-size:10px;opacity:0;white-space:nowrap}
+.status .s1{animation:s1 9s infinite}.status .s2{animation:s2 9s infinite}.status .s3{animation:s3 9s infinite}
+.strip{display:flex;gap:6px;padding:10px 12px 4px;align-items:center}
+.th{width:36px;aspect-ratio:16/10;border-radius:4px;background:linear-gradient(#fbfaf7 0 30%,#d1d5db 30% 38%,#fbfaf7 38% 52%,#d1d5db 52% 60%,#fbfaf7 60%);opacity:.85}
+.th.new{outline:2px solid #818cf8;animation:newthumb 9s infinite;transform-origin:left center}
+.count{margin-left:auto;font-weight:700;font-size:10px;opacity:.75}
+.shutter{width:46px;height:46px;border-radius:50%;margin:6px auto 16px;border:3px solid rgba(255,255,255,.85);display:grid;place-items:center}
+.shutter::before{content:"";width:34px;height:34px;border-radius:50%;background:#fff}
+.float{position:absolute;display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:14px;background:var(--surface);border:1px solid var(--line);
+  box-shadow:var(--shadow);font-size:13px;font-weight:700;color:var(--ink);animation:bob 6s ease-in-out infinite;white-space:nowrap}
+.float .ico{width:18px;height:18px}
+.f1{left:max(0px,calc(50% - 250px));top:14%}.f1 .ico{color:var(--mint)}
+.f2{right:max(0px,calc(50% - 250px));top:52%;animation-delay:-3s}.f2 .ico{color:var(--accent)}
+@media (max-width:539px){.float{display:none}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes straighten{
+  0%{transform:rotateX(14deg) rotateY(-26deg) rotateZ(-8deg) scale(.82);opacity:0;filter:brightness(.8) blur(.4px)}
+  4%,18%{transform:rotateX(14deg) rotateY(-26deg) rotateZ(-8deg) scale(.82);opacity:1;filter:brightness(.8) blur(.4px)}
+  34%,90%{transform:none;opacity:1;filter:none}
+  97%{transform:none;opacity:0;filter:none}
+  100%{transform:rotateX(14deg) rotateY(-26deg) rotateZ(-8deg) scale(.82);opacity:0}}
+@keyframes frame{0%,4%{opacity:0}9%,40%{opacity:1}48%,100%{opacity:0}}
+@keyframes handle{0%,3%{opacity:0;transform:scale(.3)}9%,20%{opacity:1;transform:scale(1)}27%{transform:scale(1.45)}34%,40%{opacity:1;transform:scale(1)}48%,100%{opacity:0;transform:scale(.6)}}
+@keyframes scan{0%,34%{top:-16%;opacity:0}36%{opacity:1}46%{top:100%;opacity:0}100%{top:100%;opacity:0}}
+@keyframes crisp{0%,40%{filter:blur(.6px);opacity:.6}50%,100%{filter:none;opacity:1}}
+@keyframes box{0%,47%{opacity:0;transform:scale(.96)}53%,88%{opacity:1;transform:none}95%,100%{opacity:0}}
+@keyframes caret{0%,55%{opacity:0}58%{opacity:1}64%{opacity:0}70%{opacity:1}76%{opacity:0}82%{opacity:1}88%,100%{opacity:0}}
+@keyframes s1{0%,2%{opacity:0}5%,16%{opacity:1}19%,100%{opacity:0}}
+@keyframes s2{0%,19%{opacity:0}22%,42%{opacity:1}45%,100%{opacity:0}}
+@keyframes s3{0%,46%{opacity:0}50%,90%{opacity:1}94%,100%{opacity:0}}
+@keyframes newthumb{0%,86%{transform:scale(0);opacity:0}91%,100%{transform:none;opacity:1}}
+.paused,.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:760px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stat{padding:22px 18px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);text-align:center}
+.stat b{display:block;font-size:clamp(1.9rem,1.3rem + 2.2vw,2.8rem);line-height:1.1;color:var(--ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-weight:800}
+.stat b small{font-size:.5em;font-weight:750;margin-left:3px;color:var(--muted)}
+.stat>span{display:block;margin-top:6px;font-size:14px;color:var(--muted);font-weight:600}
+
+/* grids */
+.g3{display:grid;gap:16px}
+@media (min-width:760px){.g3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.problem .ic{background:rgba(180,35,24,.09);color:var(--bad)}
+.steps{counter-reset:s}
+.step{position:relative}
+.step .num{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--btn);color:var(--btn-ink);font-weight:800}
+.step-arrow{display:none}
+
+/* before/after */
+.ba{position:relative;max-width:920px;margin:0 auto;aspect-ratio:8/5;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-lg);--pos:50%;background:#0d0e14;touch-action:pan-y}
+.ba svg{position:absolute;inset:0;width:100%;height:100%}
+.ba .before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);pointer-events:none}
+.ba-knob{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.ba-knob .ico{width:22px;height:22px;stroke-width:2.2}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none}
+.ba input:focus-visible~.ba-line .ba-knob{outline:3px solid var(--accent);outline-offset:3px}
+.ba-lab{position:absolute;top:14px;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:750;pointer-events:none}
+.ba-lab.l{left:14px;background:rgba(0,0,0,.6);color:#fff}
+.ba-lab.r{right:14px;background:#4f46e5;color:#fff}
+.ba-cap{text-align:center;color:var(--muted);font-size:14px;margin-top:14px}
+
+/* features bento */
+.bento{display:grid;gap:16px}
+@media (min-width:700px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1040px){.bento{grid-template-columns:repeat(4,minmax(0,1fr))}.span2{grid-column:span 2}}
+.feat{position:relative;overflow:hidden}
+.feat.hl{background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 10%,var(--surface)),var(--surface) 60%)}
+.mini{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.mini span{font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:10px;background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.langs-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.langs-row span{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--ink)}
+.note{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+/* privacy */
+.privacy{background:#0b0c14;color:#c9cde0;border-radius:clamp(0px,3vw,36px);margin:0 clamp(0px,2vw,24px);overflow:hidden}
+.privacy::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 10% 0%,rgba(99,102,241,.28),transparent 70%),radial-gradient(45% 55% at 100% 100%,rgba(20,184,166,.22),transparent 70%);pointer-events:none}
+.privacy .wrap{position:relative}
+.privacy h2,.privacy h3{color:#fff}
+.privacy .head p{color:#aab0c6}
+.privacy .eyebrow{background:rgba(61,214,189,.14);color:#5eead4}
+.pgrid{display:grid;gap:clamp(28px,4vw,56px);align-items:center}
+@media (min-width:900px){.pgrid{grid-template-columns:1fr 1fr}}
+.wall{position:relative;aspect-ratio:5/3;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.wall svg{width:100%;height:100%}
+.pkt{animation:pkt 3.2s cubic-bezier(.4,0,.6,1) infinite}
+.pkt.b{animation-delay:-1.07s}.pkt.c{animation-delay:-2.14s}
+@keyframes pkt{0%{transform:translateX(0);opacity:0}10%{opacity:1}48%{transform:translateX(150px);opacity:1}55%{transform:translateX(138px)}100%{transform:translateX(0);opacity:0}}
+.plist{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.plist li{display:flex;gap:14px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.plist .ico{color:#5eead4;width:24px;height:24px;margin-top:2px}
+.plist b{display:block;color:#fff;font-size:1.02rem;margin-bottom:2px}
+.plist p{color:#aab0c6;font-size:.95em}
+.ds{margin-top:22px;display:grid;gap:8px;padding:18px;border-radius:16px;border:1px solid rgba(94,234,212,.3);background:rgba(20,184,166,.08)}
+.ds strong{color:#fff;font-size:14px;letter-spacing:.02em}
+.ds div{display:flex;align-items:center;gap:8px;color:#d6f5ef;font-weight:650;font-size:15px}
+.ds .ico{color:#5eead4}
+code{font:600 .9em ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(255,255,255,.1);padding:1px 6px;border-radius:6px;color:#fff}
+.plink{display:inline-flex;margin-top:22px;color:#a5b4fc;font-weight:700}
+
 /* pricing */
-.plans{display:grid;gap:16px;max-width:820px}
-@media(min-width:820px){.plans{grid-template-columns:1fr 1.1fr;gap:24px}}
-.plan{border:1px solid var(--hairline);border-radius:var(--r-xl);padding:32px;background:var(--canvas);display:flex;flex-direction:column}
-.plan.featured{background:var(--dark);color:var(--on-dark);border-color:var(--dark)}
-.plan-top{display:flex;align-items:center;gap:10px}
-.plan h3{font-size:20px;letter-spacing:-.01em}
-.badge{font-size:12px;font-weight:600;border-radius:999px;padding:4px 11px;background:var(--dark-el);
-  color:#fff;border:1px solid #333}
-.price{font-size:42px;font-weight:600;letter-spacing:-.03em;line-height:1;margin-top:20px}
-.term{margin-top:8px;font-size:14px;color:var(--muted)}
-.featured .term{color:var(--on-dark-soft)}
-.feats{list-style:none;margin:24px 0 28px;padding:0;display:grid;gap:11px;font-size:15px;color:var(--body)}
-.featured .feats{color:#d4d4d8}
-.feats li{display:flex;gap:10px;align-items:flex-start}
-.feats li::before{content:"✓";font-weight:700;color:var(--success);flex:none}
-.featured .feats li::before{color:#34d399}
-.plan .btn{margin-top:auto}
-.btn-invert{background:#fff;color:var(--ink)}
-.plan-note{margin-top:14px;font-size:12px;color:var(--muted-soft)}
-.featured .plan-note{color:var(--on-dark-soft)}
+.plans{display:grid;gap:18px;align-items:stretch;max-width:1060px;margin:0 auto}
+@media (min-width:900px){.plans{grid-template-columns:1fr 1fr 1.12fr;align-items:center}}
+.plan{display:flex;flex-direction:column;gap:6px;height:100%}
+.plan h3{font-size:1.1rem;margin:0}
+.plan .price{font-size:clamp(2.1rem,1.6rem + 1.8vw,2.8rem);font-weight:800;color:var(--ink);letter-spacing:-.035em;line-height:1.1;margin-top:8px}
+.plan .price small{font-size:.42em;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:4px}
+.plan .term{color:var(--muted);font-size:14px;font-weight:600}
+.feats{list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:10px;flex:1}
+.feats li{display:flex;gap:9px;align-items:flex-start;font-size:15px;color:var(--body)}
+.feats .ico{color:var(--mint);width:19px;height:19px;stroke-width:2.4;margin-top:3px}
+.plan .btn{width:100%}
+.life{position:relative;border:0;padding:clamp(24px,2.8vw,32px);background:var(--surface);box-shadow:var(--shadow-lg);z-index:1}
+.life::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:linear-gradient(135deg,#6366f1,#a855f7,#14b8a6);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.life::after{content:"";position:absolute;inset:-30% 0 auto;height:60%;background:radial-gradient(closest-side,var(--a1),transparent);z-index:-1;pointer-events:none}
+@media (min-width:900px){.life{transform:scale(1.04)}}
+.ribbon{position:absolute;top:-13px;left:50%;transform:translateX(-50%);padding:5px 14px;border-radius:999px;background:linear-gradient(90deg,#6366f1,#14b8a6);color:#fff;font-size:12.5px;font-weight:800;white-space:nowrap;box-shadow:0 6px 18px -6px rgba(79,70,229,.6)}
+.plan.life .price{background:linear-gradient(90deg,#6366f1,#14b8a6);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-color-scheme:dark){.plan.life .price{background:linear-gradient(90deg,#a5b4fc,#5eead4);-webkit-background-clip:text;background-clip:text}}
+.hook{font-weight:800;color:var(--ink);font-size:15px}
+.cmp{margin-top:14px;display:grid;gap:8px;font-size:13px;font-weight:650}
+.bar{display:grid;grid-template-columns:minmax(76px,auto) 1fr auto;gap:10px;align-items:center}
+.bar i{display:block;height:10px;border-radius:99px;background:var(--line2);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.bar.me i{background:linear-gradient(90deg,#6366f1,#14b8a6)}
+.js .cmp:not(.in) .bar i{transform:scaleX(0)}
+.bar b{font-variant-numeric:tabular-nums;color:var(--ink)}
+.save{font-size:13px;font-weight:800;color:var(--mint)}
+.btn-pri{background:linear-gradient(90deg,#4f46e5,#0d9488);color:#fff;box-shadow:0 10px 26px -10px rgba(79,70,229,.7)}
+.pnote{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
+
+/* compare */
+.tbl-wrap{max-width:980px;margin:0 auto;overflow-x:auto;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:560px;font-size:14.5px}
+th,td{padding:14px 14px;text-align:center;border-bottom:1px solid var(--line);vertical-align:middle}
+thead th{font-size:13.5px;color:var(--muted);font-weight:700;background:var(--surface2)}
+thead th.me{color:var(--accent-ink)}
+tbody th{text-align:left;font-weight:650;color:var(--ink);position:sticky;left:0;background:var(--surface);min-width:170px}
+tbody tr:last-child>*{border-bottom:0}
+td.me{background:var(--accent-soft)}
+.y,.n,.p{display:inline-flex;align-items:center;gap:5px;font-weight:650;font-size:13px}
+.y{color:var(--mint)}.n{color:var(--muted)}.p{color:var(--warn)}
+.y .ico,.n .ico,.p .ico{width:18px;height:18px;stroke-width:2.4}
+.tnote{max-width:980px;margin:12px auto 0;color:var(--muted);font-size:12.5px;text-align:center}
+
 /* faq */
-.faq{max-width:720px}
-.faq details{border-bottom:1px solid var(--hairline)}
-.faq details:first-of-type{border-top:1px solid var(--hairline)}
-.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;
-  padding:19px 2px;font-weight:600;font-size:16px;cursor:pointer;list-style:none}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:20px;font-weight:400;color:var(--muted);flex:none;
-  transition:transform .18s ease}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq .a{padding:0 2px 20px;color:var(--body);font-size:15px;max-width:60em}
+.faq{max-width:820px;margin:0 auto;display:grid;gap:10px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 20px;transition:border-color .2s}
+details[open]{border-color:var(--line2)}
+summary{cursor:pointer;list-style:none;padding:18px 30px 18px 0;font-weight:700;color:var(--ink);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:4px;top:50%;width:10px;height:10px;margin-top:-7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .25s}
+details[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
+details p{padding:0 0 18px;color:var(--muted)}
+details a{color:var(--accent-ink);font-weight:650}
+
+/* final cta */
+.final{text-align:center;max-width:860px;margin:0 auto;padding:clamp(36px,6vw,64px) clamp(20px,4vw,56px);border-radius:28px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;inset:auto -20% -60%;height:120%;background:radial-gradient(closest-side,var(--a1),transparent),radial-gradient(closest-side at 80% 50%,var(--a2),transparent);pointer-events:none}
+.final>*{position:relative}
+.final h2{font-size:clamp(1.7rem,1.1rem + 2.6vw,2.8rem);margin-bottom:14px}
+.final p{color:var(--muted);margin-bottom:26px}
+.final .cta-row{justify-content:center}
+
 /* footer */
-.foot{background:var(--dark);color:var(--on-dark-soft);padding:60px 0 36px;margin-top:20px}
-.foot-grid{display:grid;gap:36px}
-@media(min-width:760px){.foot-grid{grid-template-columns:1.4fr 1fr}}
-.foot .brand{color:#fff}
-.foot .logo{background:#fff}
-.foot .logo::after{border-color:var(--dark)}
-.foot-tag{margin-top:14px;font-size:14px;max-width:30em}
-.foot-links{display:grid;gap:12px;font-size:14px;align-content:start}
-.foot-links a{color:#d4d4d8;text-decoration:none}
-.foot-links a:active{color:#fff}
-.foot-base{border-top:1px solid #262626;margin-top:44px;padding-top:22px;
-  display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-size:13px;color:#71717a}
+.foot{padding:48px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--line);margin-top:clamp(56px,8vw,100px)}
+.fgrid{display:grid;gap:24px}
+@media (min-width:760px){.fgrid{grid-template-columns:1.4fr 1fr;align-items:start}}
+.ftag{color:var(--muted);font-size:14px;margin-top:12px;max-width:420px}
+.flinks{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14.5px}
+@media (min-width:760px){.flinks{justify-content:flex-end}}
+.flinks a{color:var(--body);text-decoration:none}
+.flinks a:hover{color:var(--accent-ink);text-decoration:underline}
+.fbase{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;margin-top:32px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+
+.sprite{position:absolute}
+.mt14{margin-top:14px}
+.note.mt14{margin:14px 0 0}
+.steps{list-style:none;padding:0;margin:0}
+.bar .w100{width:100%}.bar .w32{width:32.3%}
+.ko-name{font-weight:600;color:var(--muted);font-size:14px}
+.pt0{padding-top:0}
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:var(--btn);color:var(--btn-ink);padding:12px 18px;border-radius:12px;font-weight:650;font-size:14px;box-shadow:var(--shadow-lg);transition:all .3s;z-index:50;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+  .slide,.slide *{opacity:1!important;transform:none!important;filter:none!important}
+  .slide::before,.h,.scan,.status .s1,.status .s2{opacity:0!important}
+  .ln::after,.status .s3,.th.new{opacity:1!important;transform:none!important}
+  .js .cmp:not(.in) .bar i{transform:none}
+  .pkt{opacity:1;transform:translateX(60px)}
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#main" data-i18n="skip">본문으로 건너뛰기</a>
+<div class="aurora" aria-hidden="true"></div>
 
-<header class="site">
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6.5 3.8v16.4L20.2 12z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
+  <symbol id="i-part" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="i-wifioff" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 4.2-2.6M9.5 5.2A15 15 0 0 1 22 8.8M5 12.5a10 10 0 0 1 3.5-2.2M15 10.6a10 10 0 0 1 4 1.9M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"/></symbol>
+  <symbol id="i-useroff" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0M3 3l18 18"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01M3 3l18 18"/></symbol>
+  <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1Q11.3 6 12 6c5 0 9 6 9 6a17 17 0 0 1-3.2 3.7M6.6 7.6C4.3 9.1 3 12 3 12s4 6 9 6a9 9 0 0 0 4.3-1.1M9.9 10a3 3 0 0 0 4.1 4.1"/></symbol>
+  <symbol id="i-auto" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol>
+  <symbol id="i-shake" viewBox="0 0 24 24"><path d="M8 4h8v16H8zM4 8v8M20 8v8M12 17h.01"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8zM18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-ppt" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9.5 18v-6h2.5a2 2 0 0 1 0 4H9.5"/></symbol>
+  <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM5.6 5.6l12.8 12.8"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M8 2.5h8a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2zM11 18h2"/></symbol>
+  <symbol id="i-photos" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 15l4-4 4 4 3-3 5 5M15.5 9.5h.01"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M5 6.5V5h14v1.5M12 5v14M9.5 19h5"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 10.5 3.8 3.8 0 0 0 7 18zM12 15v-4M10.3 12.5 12 10.8l1.7 1.7"/></symbol>
+  <symbol id="i-arrows" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M15 7l5 5-5 5"/></symbol>
+</svg>
+
+<header class="site" id="site">
   <div class="wrap nav">
-    <a class="brand" href="#top"><span class="logo" aria-hidden="true"></span>Snappt</a>
-    <nav class="navlinks" aria-label="주요 메뉴">
+    <a class="brand" href="#top" aria-label="Snappt"><span class="logo" aria-hidden="true"></span>Snappt</a>
+    <nav class="navlinks" aria-label="주요 메뉴" data-i18n-attr="aria-label:nav.label">
+      <a href="#how" data-i18n="nav.how">사용법</a>
       <a href="#features" data-i18n="nav.features">기능</a>
       <a href="#privacy" data-i18n="nav.privacy">프라이버시</a>
       <a href="#pricing" data-i18n="nav.pricing">가격</a>
       <a href="#faq" data-i18n="nav.faq">FAQ</a>
     </nav>
     <span class="grow"></span>
-    <div class="langs" role="group" aria-label="Language">
-      <button class="lang on" type="button" data-lang="ko" aria-pressed="true">KO</button>
-      <button class="lang" type="button" data-lang="en" aria-pressed="false">EN</button>
-      <button class="lang" type="button" data-lang="ja" aria-pressed="false">JA</button>
-      <button class="lang" type="button" data-lang="zh" aria-pressed="false">中文</button>
+    <div class="seg" role="group" aria-label="Language">
+      <button type="button" data-lang="ko" aria-pressed="true" lang="ko">한국어</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
     </div>
+    <button class="iconbtn" type="button" data-share aria-label="친구에게 공유" data-i18n-attr="aria-label:share.btn"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg></button>
   </div>
 </header>
 
-<main id="top">
-  <!-- ============ HERO ============ -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow" data-i18n="hero.eyebrow">iOS용 슬라이드 스캐너</span>
-        <h1 data-i18n="hero.title">세미나의 모든 슬라이드를 조용히, 반듯하게</h1>
-        <p class="sub" data-i18n="hero.sub">스냅피티는 강의·세미나·컨퍼런스의 발표 슬라이드를 촬영과 동시에 자동으로 잘라 반듯하게 보정하고, PDF나 편집형 PowerPoint로 내보내는 iOS 앱입니다. 서버도 계정도 없습니다.</p>
-        <div class="cta-row">
-          <!-- TODO: 출시 후 실제 App Store URL로 교체하고 공식 App Store 배지 아트워크로 대체할 것 -->
-          <a class="btn btn-dark" href="#" title="TODO: App Store 링크" data-i18n="hero.cta.appstore">App Store에서 다운로드</a>
-          <a class="btn btn-ghost" href="#features" data-i18n="hero.cta.learn">기능 살펴보기</a>
-        </div>
-        <p class="hero-note" data-i18n="hero.note">무료 다운로드 · 계정 불필요 · 네트워크 통신 없음</p>
+<main id="main">
+<span id="top"></span>
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow reveal" data-i18n="hero.eyebrow">인터넷 권한 없는 슬라이드 스캐너</span>
+      <h1 id="hero-title" data-i18n="hero.title">찍은 슬라이드는<br><em>한 바이트도</em> 기기 밖으로<br>나가지 않습니다</h1>
+      <p class="sub" data-i18n="hero.sub">Snappt는 강의·컨퍼런스 슬라이드를 찍는 순간 찾아서 반듯하게 펴고, 글자를 인식해 PDF나 <strong>편집 가능한 PowerPoint</strong>로 만들어 줍니다. 모든 처리는 휴대폰 안에서 — Android 앱에는 인터넷 권한 자체가 없습니다.</p>
+      <div class="cta-row reveal d3">
+        <a class="btn play" href="https://play.google.com/store/apps/details?id=com.snappt.app" rel="noopener">
+          <svg class="ico pi" aria-hidden="true"><use href="#i-play"/></svg>
+          <span><small data-i18n="cta.soon">곧 출시 · 사전 등록</small><b data-i18n="cta.play">Google Play에서 받기</b></span>
+        </a>
+        <span class="ios" aria-disabled="true"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="cta.ios">iOS 준비 중</span></span>
       </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="phone">
-          <div class="screen">
-            <div class="notch"></div>
-            <div class="hud"><span class="chip" data-i18n="mock.session">세션 · 오후 세미나</span></div>
-            <div class="viewfinder">
+      <ul class="trust reveal d3">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="trust.1">인터넷 권한 없음</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="trust.2">계정 없음</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="trust.3">데이터 수집 없음</span></li>
+      </ul>
+      <p class="reveal d3 mt14"><button class="share-link" type="button" data-share><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg><span data-i18n="share.cta">같이 듣는 친구에게 공유</span></button></p>
+    </div>
+
+    <div class="stage reveal d2" id="stage">
+      <div class="phone" role="img" aria-label="휴대폰 화면 예시: 비스듬히 찍힌 슬라이드의 모서리를 찾아 반듯한 사각형으로 펴고, 글자가 편집 가능한 텍스트 상자로 바뀝니다." data-i18n-attr="aria-label:mock.alt">
+        <div class="screen" aria-hidden="true">
+          <span class="pill"></span>
+          <div class="hud">
+            <span class="chip"><i></i><span data-i18n="mock.auto">자동 촬영 켜짐</span></span>
+            <span class="chip off" data-i18n="mock.offline">오프라인</span>
+          </div>
+          <div class="vf">
+            <div class="slide-pos">
               <div class="slide">
-                <div class="sl-t"></div>
-                <div class="sl-l w80"></div>
-                <div class="sl-l w62"></div>
-                <div class="sl-l w71"></div>
-                <div class="sl-chart">
-                  <div class="sl-b h40"></div><div class="sl-b h70"></div>
-                  <div class="sl-b h55"></div><div class="sl-b hi"></div>
-                </div>
-              </div>
-              <div class="fframe">
-                <span class="c tl"></span><span class="c tr"></span>
-                <span class="c bl"></span><span class="c br"></span>
+                <span class="ln t"><span class="tx" data-i18n="slide.t">기후 데이터 분석 개요</span></span>
+                <span class="ln"><span class="tx" data-i18n="slide.b1">관측 자료 수집 방법</span></span>
+                <span class="ln"><span class="tx" data-i18n="slide.b2">지역별 기온 변화</span></span>
+                <span class="ln o"><span class="tx" data-i18n="slide.b3">다음 단계와 과제</span></span>
+                <span class="sl-art"><i></i><i></i><i></i><i></i></span>
+                <span class="h a"></span><span class="h b"></span><span class="h c"></span><span class="h d"></span>
+                <span class="scan"></span>
               </div>
             </div>
-            <p class="vf-cap" data-i18n="mock.caption">촬영과 동시에 자동 크롭 + 원근 보정</p>
-            <div class="strip">
-              <span class="th"></span><span class="th"></span><span class="th on"></span>
+            <div class="status">
+              <span class="s1" data-i18n="mock.s1">슬라이드 찾는 중…</span>
+              <span class="s2" data-i18n="mock.s2">반듯하게 펴는 중</span>
+              <span class="s3" data-i18n="mock.s3">편집 가능한 텍스트로 변환</span>
             </div>
-            <div class="shutter"></div>
           </div>
+          <div class="strip"><span class="th"></span><span class="th"></span><span class="th new"></span><span class="count" data-i18n="mock.count">세션 · 오후 강의</span></div>
+          <div class="shutter"></div>
         </div>
       </div>
+      <div class="float f1" aria-hidden="true"><svg class="ico"><use href="#i-wifioff"/></svg><span data-i18n="float.1">인터넷 권한 0</span></div>
+      <div class="float f2" aria-hidden="true"><svg class="ico"><use href="#i-ppt"/></svg><span data-i18n="float.2">.pptx · 글자 편집 가능</span></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ============ FEATURES ============ -->
-  <section class="section" id="features">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 data-i18n="features.title">열고, 맞추고, 찍으면 끝</h2>
-        <p data-i18n="features.sub">발표를 방해하지 않는 촬영부터 자료화까지, 전 과정이 기기 안에서 끝납니다.</p>
-      </div>
-      <div class="cards">
-        <div class="card">
-          <div class="icon" aria-hidden="true"><span class="ic-frame"></span></div>
-          <h3 data-i18n="f1.title">자동 반듯 촬영</h3>
-          <p data-i18n="f1.body">가이드 프레임에 슬라이드를 맞추고 찍으면, 촬영과 동시에 슬라이드만 잘라내고 원근을 보정해 반듯하게 저장합니다. 플래시와 토치는 항상 꺼짐 — 강의 흐름을 방해하지 않습니다.</p>
-        </div>
-        <div class="card">
-          <div class="icon ic-stack" aria-hidden="true"><i></i></div>
-          <h3 data-i18n="f2.title">세션 정리·보정</h3>
-          <p data-i18n="f2.body">촬영본은 이름을 붙인 세션 단위로 정리됩니다. 흐린 컷은 선명도 점수로 표시되어 바로 다시 찍을 수 있고, 순서 바꾸기와 삭제로 세션을 깔끔하게 다듬을 수 있습니다.</p>
-        </div>
-        <div class="card">
-          <div class="icon" aria-hidden="true"><span class="ic-doc"></span></div>
-          <h3 data-i18n="f3.title">PDF·편집형 PPT 내보내기</h3>
-          <p data-i18n="f3.body">검토를 마친 세션은 PDF로 내보냅니다. Premium에서는 텍스트를 편집 가능한 요소로 다시 그린 편집형 PowerPoint까지 — 한국어·영어 텍스트 인식 전부 기기 안에서 처리됩니다.</p>
-        </div>
-      </div>
+<!-- ============ STATS ============ -->
+<section aria-label="숫자로 보는 Snappt" data-i18n-attr="aria-label:stats.label">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat reveal"><b><span class="cnt" data-from="2048" data-to="0">0</span><small>bytes</small></b><span data-i18n="stat.1">외부로 전송되는 데이터</span></div>
+      <div class="stat reveal d1"><b><span class="cnt" data-from="0" data-to="0">0</span><small data-i18n="stat.unit2">개</small></b><span data-i18n="stat.2">필요한 계정</span></div>
+      <div class="stat reveal d2"><b><span class="cnt" data-from="0" data-to="4">4</span><small data-i18n="stat.unit3">개 언어</small></b><span data-i18n="stat.3">글자 인식 (한·영·일·중)</span></div>
+      <div class="stat reveal d3"><b><span class="cnt" data-from="0" data-to="20">20</span><small data-i18n="stat.unit4">장</small></b><span data-i18n="stat.4">세션당 무료 촬영</span></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ============ PRIVACY BAND ============ -->
-  <section class="section band" id="privacy">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 data-i18n="pb.title">당신의 슬라이드는 기기 밖으로 나가지 않습니다</h2>
-        <p data-i18n="pb.sub">스냅피티는 수집하는 개인정보가 없습니다. 스토어 개인정보 표기 기준 ‘수집 데이터 없음’.</p>
-      </div>
-      <div class="pcols">
-        <div class="pcol">
-          <h3 data-i18n="pb1.title">무서버 · 무계정</h3>
-          <p data-i18n="pb1.body">서버를 운영하지 않고 로그인도 없습니다. 이름·이메일·위치·광고 ID를 수집하지 않으며, 분석 도구·광고 SDK·크래시 리포터도 없습니다.</p>
-        </div>
-        <div class="pcol">
-          <h3 data-i18n="pb2.title">온디바이스 암호화</h3>
-          <p data-i18n="pb2.body">촬영물은 카메라 롤이 아닌 앱 전용 영역에 AES-256-GCM으로 암호화되어 저장됩니다. 암호화 키는 iOS Keychain이 보관합니다.</p>
-        </div>
-        <div class="pcol">
-          <h3 data-i18n="pb3.title">온디바이스 처리</h3>
-          <p data-i18n="pb3.body">자동 보정, PDF 변환, 한국어·영어 텍스트 인식(iOS Vision)까지 전부 기기 안에서 처리됩니다. 삭제도 홈 화면에서 한 번에 끝납니다.</p>
-        </div>
-      </div>
-      <a class="band-link" href="privacy.html" data-i18n="pb.link">개인정보 처리방침 전문 보기 →</a>
+<!-- ============ PROBLEM ============ -->
+<section class="section problem" aria-labelledby="prob-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow" data-i18n="prob.eyebrow">익숙한 문제</span>
+      <h2 id="prob-title" data-i18n="prob.title">슬라이드 사진은 쌓이는데,<br>정작 다시 쓰질 못하죠</h2>
     </div>
-  </section>
+    <div class="g3">
+      <article class="card reveal"><span class="ic" aria-hidden="true"><svg class="ico"><use href="#i-photos"/></svg></span>
+        <h3 data-i18n="prob.1.t">사진첩에 묻힌 슬라이드</h3>
+        <p data-i18n="prob.1.b">비스듬하고 흔들린 슬라이드 사진 수백 장이 셀카와 영수증 사이에 섞여, 필요할 때 찾을 수가 없습니다.</p></article>
+      <article class="card reveal d1"><span class="ic" aria-hidden="true"><svg class="ico"><use href="#i-type"/></svg></span>
+        <h3 data-i18n="prob.2.t">결국 다시 타이핑</h3>
+        <p data-i18n="prob.2.b">사진 속 글자는 복사도 수정도 안 됩니다. 발표 자료를 만들려면 처음부터 옮겨 적어야 하죠.</p></article>
+      <article class="card reveal d2"><span class="ic" aria-hidden="true"><svg class="ico"><use href="#i-cloud"/></svg></span>
+        <h3 data-i18n="prob.3.t">클라우드 업로드가 불안</h3>
+        <p data-i18n="prob.3.b">사내 세미나나 미공개 발표 자료를 낯선 서버에 올려 변환하는 건 아무래도 찜찜합니다.</p></article>
+    </div>
+  </div>
+</section>
 
-  <!-- ============ PRICING ============ -->
-  <section class="section" id="pricing">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 data-i18n="pr.title">구독은 없습니다</h2>
-        <p data-i18n="pr.sub">핵심 기능은 무료, Premium은 한 번 결제로 평생 사용합니다.</p>
-      </div>
-      <div class="plans">
-        <div class="plan">
-          <div class="plan-top"><h3 data-i18n="free.name">무료</h3></div>
-          <p class="price">₩0</p>
-          <p class="term" data-i18n="free.tag">핵심 흐름 전부 포함</p>
-          <ul class="feats">
-            <li data-i18n="free.f1">자동 반듯 촬영 · 무제한</li>
-            <li data-i18n="free.f2">세션 정리 · 흐림 감지</li>
-            <li data-i18n="free.f3">PDF 내보내기</li>
-          </ul>
-          <!-- TODO: 출시 후 실제 App Store URL로 교체 -->
-          <a class="btn btn-ghost" href="#" title="TODO: App Store 링크" data-i18n="free.cta">무료로 시작하기</a>
-        </div>
-        <div class="plan featured">
-          <div class="plan-top">
-            <h3>Premium</h3>
-            <span class="badge" data-i18n="prem.badge">구독 아님</span>
-          </div>
-          <p class="price">₩19,900</p>
-          <p class="term" data-i18n="prem.term">평생 이용 · 1회 결제 · 자동 갱신 없음</p>
-          <ul class="feats">
-            <li data-i18n="prem.f1">편집형 PowerPoint 내보내기</li>
-            <li data-i18n="prem.f2">텍스트를 편집 가능한 요소로 재구성</li>
-            <li data-i18n="prem.f3">한국어·영어 온디바이스 OCR</li>
-            <li data-i18n="prem.f4">무료 기능 전부 포함</li>
-          </ul>
-          <a class="btn btn-invert" href="#" title="TODO: App Store 링크" data-i18n="prem.cta">앱에서 잠금 해제</a>
-          <p class="plan-note" data-i18n="prem.note">표시 가격은 대한민국 App Store 기준이며 국가별로 다를 수 있습니다.</p>
-        </div>
-      </div>
+<!-- ============ HOW ============ -->
+<section class="section pt0" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow" data-i18n="how.eyebrow">사용법</span>
+      <h2 id="how-title" data-i18n="how.title">들고, 찍고, 내보내면 끝</h2>
     </div>
-  </section>
+    <ol class="g3 steps">
+      <li class="card step reveal"><span class="num">1</span>
+        <h3 data-i18n="how.1.t">화면을 향해 들기</h3>
+        <p data-i18n="how.1.b">셔터를 누르거나, 휴대폰을 화면에 향해 두기만 하세요. 슬라이드가 바뀌면 알아서 찍습니다.</p></li>
+      <li class="card step reveal d1"><span class="num">2</span>
+        <h3 data-i18n="how.2.t">찾고, 펴고, 읽기</h3>
+        <p data-i18n="how.2.b">슬라이드 테두리를 찾아 반듯하게 펴고, 한국어·영어·일본어·중국어 글자를 기기 안에서 인식합니다.</p></li>
+      <li class="card step reveal d2"><span class="num">3</span>
+        <h3 data-i18n="how.3.t">PDF 또는 편집형 PPT</h3>
+        <p data-i18n="how.3.b">PDF는 무료. Premium에서는 글자가 원래 색 그대로 진짜 텍스트 상자가 되는 .pptx로 내보냅니다.</p></li>
+    </ol>
+  </div>
+</section>
 
-  <!-- ============ FAQ ============ -->
-  <section class="section" id="faq">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 data-i18n="faq.title">자주 묻는 질문</h2>
+<!-- ============ BEFORE / AFTER ============ -->
+<section class="section pt0" aria-labelledby="ba-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow" data-i18n="ba.eyebrow">전과 후</span>
+      <h2 id="ba-title" data-i18n="ba.title">삐뚤어진 사진이,<br>고칠 수 있는 슬라이드로</h2>
+      <p data-i18n="ba.sub">글자는 원래 색 그대로 편집 가능한 텍스트 상자가 되고, 그 아래에는 슬라이드의 그림이 그대로 남습니다.</p>
+    </div>
+    <div class="ba reveal" id="ba">
+      <!-- AFTER: clean editable slide -->
+      <svg viewBox="0 0 800 500" role="img" aria-label="Snappt 결과: 반듯하게 펴진 슬라이드와 편집 가능한 텍스트 상자" data-i18n-attr="aria-label:ba.altAfter">
+        <rect width="800" height="500" fill="#e9eaf2"/>
+        <rect x="40" y="34" width="720" height="432" rx="6" fill="#fbfaf7"/>
+        <g font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" font-weight="700">
+          <text x="92" y="122" font-size="40" font-weight="800" fill="#1e2a78" data-i18n="slide.t">기후 데이터 분석 개요</text>
+          <text x="92" y="206" font-size="25" fill="#374151" data-i18n="slide.b1">관측 자료 수집 방법</text>
+          <text x="92" y="262" font-size="25" fill="#374151" data-i18n="slide.b2">지역별 기온 변화</text>
+          <text x="92" y="318" font-size="25" fill="#c2410c" data-i18n="slide.b3">다음 단계와 과제</text>
+        </g>
+        <g><rect x="560" y="300" width="28" height="100" fill="#818cf8"/><rect x="600" y="240" width="28" height="160" fill="#14b8a6"/><rect x="640" y="270" width="28" height="130" fill="#818cf8"/><rect x="680" y="200" width="28" height="200" fill="#f59e0b"/><rect x="550" y="400" width="170" height="3" fill="#9ca3af"/></g>
+        <g fill="rgba(99,102,241,.06)" stroke="#6366f1" stroke-width="2" stroke-dasharray="7 5">
+          <rect x="78" y="78" width="440" height="60" rx="5"/>
+          <rect x="78" y="176" width="300" height="44" rx="5"/>
+          <rect x="78" y="232" width="300" height="44" rx="5"/>
+          <rect x="78" y="288" width="300" height="44" rx="5"/>
+        </g>
+        <g fill="#6366f1"><rect x="72" y="72" width="12" height="12" rx="2"/><rect x="512" y="72" width="12" height="12" rx="2"/><rect x="72" y="132" width="12" height="12" rx="2"/><rect x="512" y="132" width="12" height="12" rx="2"/></g>
+        <rect x="508" y="88" width="3" height="40" fill="#4f46e5"/>
+        <g font-family="sans-serif" font-size="15" font-weight="700"><rect x="560" y="440" width="186" height="34" rx="17" fill="#4f46e5"/><text x="653" y="462" text-anchor="middle" fill="#fff" data-i18n="ba.chip">T  편집 가능한 텍스트</text></g>
+      </svg>
+      <!-- BEFORE: photo-like tilted slide -->
+      <svg class="before" viewBox="0 0 800 500" aria-hidden="true">
+        <defs>
+          <radialGradient id="room" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#3a3f58"/><stop offset=".6" stop-color="#171923"/><stop offset="1" stop-color="#0a0b10"/></radialGradient>
+          <radialGradient id="glare" cx=".7" cy=".25" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+          <filter id="soft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.4"/></filter>
+        </defs>
+        <rect width="800" height="500" fill="url(#room)"/>
+        <g filter="url(#soft)" transform="matrix(.84 -.09 .07 .8 118 128)">
+          <rect width="600" height="360" rx="4" fill="#d9d6cc"/>
+          <g font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" font-weight="700">
+            <text x="44" y="78" font-size="34" font-weight="800" fill="#2a3470" data-i18n="slide.t">기후 데이터 분석 개요</text>
+            <text x="44" y="150" font-size="21" fill="#4b5160" data-i18n="slide.b1">관측 자료 수집 방법</text>
+            <text x="44" y="198" font-size="21" fill="#4b5160" data-i18n="slide.b2">지역별 기온 변화</text>
+            <text x="44" y="246" font-size="21" fill="#a2522a" data-i18n="slide.b3">다음 단계와 과제</text>
+          </g>
+          <g opacity=".8"><rect x="430" y="210" width="24" height="86" fill="#7c80c9"/><rect x="464" y="160" width="24" height="136" fill="#3a9c8e"/><rect x="498" y="186" width="24" height="110" fill="#7c80c9"/><rect x="532" y="128" width="24" height="168" fill="#c99236"/></g>
+          <rect width="600" height="360" fill="url(#glare)"/>
+        </g>
+        <g fill="#050609"><ellipse cx="90" cy="520" rx="95" ry="80"/><ellipse cx="300" cy="530" rx="88" ry="74"/><ellipse cx="520" cy="525" rx="96" ry="80"/><ellipse cx="730" cy="535" rx="90" ry="76"/>
+          <circle cx="90" cy="440" r="44"/><circle cx="300" cy="455" r="40"/><circle cx="520" cy="446" r="44"/><circle cx="730" cy="460" r="40"/></g>
+      </svg>
+      <span class="ba-lab l" data-i18n="ba.before">촬영 원본</span>
+      <span class="ba-lab r" data-i18n="ba.after">Snappt 결과</span>
+      <input type="range" min="0" max="100" value="50" id="baRange" aria-label="전후 비교 슬라이더" data-i18n-attr="aria-label:ba.range">
+      <div class="ba-line"><span class="ba-knob"><svg class="ico" aria-hidden="true"><use href="#i-arrows"/></svg></span></div>
+    </div>
+    <p class="ba-cap" data-i18n="ba.cap">좌우로 밀어서 비교해 보세요</p>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="section pt0" id="features" aria-labelledby="feat-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow" data-i18n="feat.eyebrow">기능</span>
+      <h2 id="feat-title" data-i18n="feat.title">발표에 집중하세요.<br>정리는 Snappt가 합니다</h2>
+    </div>
+    <div class="bento">
+      <article class="card feat hl span2 reveal"><span class="ic" aria-hidden="true"><svg class="ico"><use href="#i-ppt"/></svg></span>
+        <h3 data-i18n="f.ppt.t">편집 가능한 PowerPoint</h3>
+        <p data-i18n="f.ppt.b">인식한 글자가 원래 색 그대로 진짜 텍스트 상자가 되어 슬라이드 그림 위에 올라갑니다. 오타 수정도, 복사도, 내 발표에 붙여 넣기도 바로.</p>
+        <div class="mini" aria-hidden="true"><span>.pptx</span><span data-i18n="f.ppt.m1">텍스트 상자</span><span data-i18n="f.ppt.m2">원래 글자색</span><span data-i18n="f.ppt.m3">슬라이드 그림 유지</span></div></article>
+      <article class="card feat hl span2 reveal d1"><span class="ic" aria-hidden="true"><svg class="ico"><use href="#i-spark"/></svg></span>
+        <h3><span data-i18n="f.ai.t">AI 정리</span><span class="tag" data-i18n="tag.supported">지원 기기에서</span></h3>
+        <p data-i18n="f.ai.b">인식한 줄을 제목·글머리표 개요, 요약, 복습 퀴즈 카드로 정리합니다. 최신 Galaxy·Pixel 플래그십의 온디바이스 Gemini Nano로 처리하므로 이것도 기기 밖으로 나가지 않습니다. iPhone은 이후 Apple Intelligence로 지원할 예정입니다.</p>
+        <div class="mini" aria-hidden="true"><span data-i18n="f.ai.m1">개요</span><span data-i18n="f.ai.m2">요약</span><span data-i18n="f.ai.m3">퀴즈 카드</span></div></article>
+      <article class="card feat reveal"><span class="ic" aria-hidden="true"><svg class="ico"><use href="#i-auto"/></svg></span>
+        <h3><span data-i18n="f.auto.t">슬라이드 바뀌면 자동 촬영</span><span class="tag dev" data-i18n="tag.new">NEW</span></h3>
+        <p data-i18n="f.auto.b">핸즈프리 모드: 휴대폰을 화면에 향해 두기만 하면 새 슬라이드가 뜰 때마다 알아서 찍습니다.</p></article>
+      <article class="card feat reveal d1"><span class="ic" aria-hidden="true"><svg class="ico"><use href="#i-layers"/></svg></span>
+        <h3><span data-i18n="f.dup.t">중복 컷 정리</span><span class="tag dev" data-i18n="tag.new">NEW</span></h3>
+        <p data-i18n="f.dup.b">같은 슬라이드를 여러 번 찍었다면 가장 선명한 한 장만 남기고 정리합니다.</p></article>
+      <article class="card feat reveal d2"><span class="ic" aria-hidden="true"><svg class="ico"><use href="#i-shake"/></svg></span>
+        <h3><span data-i18n="f.blur.t">흔들림 즉시 경고</span><span class="tag dev" data-i18n="tag.new">NEW</span></h3>
+        <p data-i18n="f.blur.b">흔들린 컷은 찍자마자 알려 드려요. 슬라이드가 넘어가기 전에 다시 찍을 수 있습니다.</p></article>
+      <article class="card feat reveal d3"><span class="ic" aria-hidden="true"><svg class="ico"><use href="#i-globe"/></svg></span>
+        <h3 data-i18n="f.lang.t">4개 언어 인식</h3>
+        <p data-i18n="f.lang.b">해외 컨퍼런스 슬라이드도 기기 안에서 읽습니다.</p>
+        <div class="langs-row"><span lang="ko">한국어</span><span lang="en">English</span><span lang="ja">日本語</span><span lang="zh">中文</span></div></article>
+      <article class="card feat span2 reveal"><span class="ic" aria-hidden="true"><svg class="ico"><use href="#i-pdf"/></svg></span>
+        <h3 data-i18n="f.pdf.t">PDF 내보내기 — 무료</h3>
+        <p data-i18n="f.pdf.b">반듯하게 편 슬라이드를 세션 단위로 묶어 PDF 한 파일로. 강의 자료 정리는 무료로 충분합니다.</p></article>
+      <article class="card feat span2 reveal d1"><span class="ic" aria-hidden="true"><svg class="ico"><use href="#i-ban"/></svg></span>
+        <h3 data-i18n="f.pol.t">행사 촬영 정책 존중</h3>
+        <p data-i18n="f.pol.b">주최자가 촬영을 막은 행사에서는 카메라가 열리지 않습니다. 발표자와 주최자의 결정을 앱이 먼저 지킵니다.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRIVACY ============ -->
+<section class="section privacy" id="privacy" aria-labelledby="priv-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow mint" data-i18n="priv.eyebrow">#1 약속</span>
+      <h2 id="priv-title" data-i18n="priv.title">약속이 아니라 구조입니다:<br>인터넷 권한이 없는 앱</h2>
+      <p data-i18n="priv.sub">Android 앱이 인터넷을 쓰려면 <code>INTERNET</code> 권한을 선언해야 합니다. Snappt 출시 버전은 이 권한을 아예 선언하지 않습니다. 보내고 싶어도 보낼 길이 없습니다.</p>
+    </div>
+    <div class="pgrid">
+      <div class="wall reveal" role="img" aria-label="휴대폰에서 나가려는 데이터가 차단벽에 막혀 되돌아오는 그림" data-i18n-attr="aria-label:priv.alt">
+        <svg viewBox="0 0 500 300" aria-hidden="true">
+          <defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs>
+          <rect x="60" y="70" width="96" height="170" rx="18" fill="#1b1e2c" stroke="url(#pg)" stroke-width="3"/>
+          <rect x="74" y="100" width="68" height="44" rx="4" fill="#fbfaf7"/><rect x="82" y="110" width="36" height="6" rx="2" fill="#1e2a78"/><rect x="82" y="124" width="44" height="4" rx="2" fill="#9ca3af"/><rect x="82" y="132" width="30" height="4" rx="2" fill="#9ca3af"/>
+          <text x="108" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#c7d2fe" font-family="sans-serif">Snappt</text>
+          <g class="pkt"><rect x="168" y="146" width="20" height="14" rx="4" fill="#818cf8"/></g>
+          <g class="pkt b"><rect x="168" y="146" width="20" height="14" rx="4" fill="#5eead4"/></g>
+          <g class="pkt c"><rect x="168" y="146" width="20" height="14" rx="4" fill="#a5b4fc"/></g>
+          <rect x="330" y="40" width="10" height="220" rx="5" fill="#f97066"/>
+          <circle cx="335" cy="40" r="16" fill="#0b0c14" stroke="#f97066" stroke-width="3"/><path d="M327 32l16 16M343 32l-16 16" stroke="#f97066" stroke-width="3" stroke-linecap="round"/>
+          <path d="M372 170a26 26 0 0 1 3-51 34 34 0 0 1 64 8 22 22 0 0 1 2 43z" fill="none" stroke="#5b6078" stroke-width="3" stroke-dasharray="6 6"/>
+          <text x="410" y="205" text-anchor="middle" font-size="13" font-weight="700" fill="#7c8199" font-family="sans-serif">SERVER ✕</text>
+        </svg>
       </div>
-      <div class="faq">
-        <details>
-          <summary data-i18n="q1">정말 아무 데이터도 수집하지 않나요?</summary>
-          <p class="a" data-i18n="a1">네. 스냅피티는 서버가 없고 네트워크로 사용자 데이터를 전송하지 않습니다. 촬영물과 세션 정보는 기기 안 앱 전용 영역에 암호화되어 저장되며, 분석·광고·크래시 리포터 SDK도 포함하지 않습니다. 앱을 삭제하면 데이터와 키가 함께 제거됩니다.</p>
-        </details>
-        <details>
-          <summary data-i18n="q2">촬영해도 되는지는 어떻게 확인하나요?</summary>
-          <p class="a" data-i18n="a2">확인은 사용자 몫입니다. 스냅피티는 촬영 권한을 대신 확인하거나 보증하지 않습니다. 행사와 발표자가 정한 촬영 정책을 먼저 확인하시고, 촬영이 금지된 자리에서는 사용하지 마세요. 담은 자료를 동의 없이 공유하거나 배포하지 마세요. 행사 주최자로서 특정 행사에서의 사용 제한을 원하시면 연락 주세요.</p>
-        </details>
-        <details>
-          <summary data-i18n="q3">정말 구독이 아닌가요?</summary>
-          <p class="a" data-i18n="a3">아닙니다. Premium은 App Store 1회 결제(₩19,900)로 평생 사용하는 잠금 해제이며, 자동 갱신이나 추가 결제가 없습니다. 촬영·정리·PDF 내보내기 등 무료 기능은 계속 무료입니다.</p>
-        </details>
-        <details>
-          <summary data-i18n="q4">촬영음을 완전히 끌 수 있나요?</summary>
-          <p class="a" data-i18n="a4">스냅피티는 플래시와 토치를 항상 끄고, 촬영음 끄기를 기기에 요청합니다. 다만 촬영음은 기기 제조사와 판매 지역 정책을 따르므로 모든 기기에서 완전한 무음을 보장하지는 않습니다.</p>
-        </details>
+      <div>
+        <ul class="plist">
+          <li class="reveal"><svg class="ico" aria-hidden="true"><use href="#i-wifioff"/></svg><div><b data-i18n="priv.1.t">인터넷 권한 없음</b><p data-i18n="priv.1.b">출시용 Android 앱은 네트워크에 접근할 권한이 없습니다. 사진도, 인식한 글자도, AI 정리 결과도 휴대폰 안에만 있습니다.</p></div></li>
+          <li class="reveal d1"><svg class="ico" aria-hidden="true"><use href="#i-useroff"/></svg><div><b data-i18n="priv.2.t">계정 없음 · 서버 없음</b><p data-i18n="priv.2.b">로그인도, 회원가입도, 운영 서버도 없습니다. 설치하고 바로 찍으면 됩니다.</p></div></li>
+          <li class="reveal d2"><svg class="ico" aria-hidden="true"><use href="#i-eyeoff"/></svg><div><b data-i18n="priv.3.t">추적 없음</b><p data-i18n="priv.3.b">분석 도구, 광고 SDK, 추적 코드가 없습니다. 무엇을 찍었는지 저희도 알 수 없습니다.</p></div></li>
+        </ul>
+        <div class="ds reveal d3" role="group" aria-label="Google Play 데이터 보안" data-i18n-attr="aria-label:priv.ds">
+          <strong data-i18n="priv.ds">Google Play 데이터 보안</strong>
+          <div><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="priv.ds1">데이터 수집 없음</span></div>
+          <div><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="priv.ds2">제3자와 데이터 공유 없음</span></div>
+        </div>
+        <a class="plink" href="privacy.html" data-i18n="priv.link">개인정보 처리방침 전문 보기 →</a>
       </div>
     </div>
-  </section>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="section" id="pricing" aria-labelledby="price-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow" data-i18n="price.eyebrow">가격</span>
+      <h2 id="price-title" data-i18n="price.title">무료로 시작하고,<br>필요하면 평생 한 번만</h2>
+      <p data-i18n="price.sub">PDF는 무료. 편집형 PPT와 무제한 촬영은 Premium에서.</p>
+    </div>
+    <div class="plans">
+      <article class="card plan reveal" aria-labelledby="p-free">
+        <h3 id="p-free" data-i18n="plan.free">무료</h3>
+        <p class="price">₩0</p>
+        <p class="term" data-i18n="plan.free.term">기본 기능 · 기간 제한 없음</p>
+        <ul class="feats">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.free.1">세션당 최대 20장 촬영</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.free.2">슬라이드 자동 검출 · 반듯하게 보정</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.free.3">PDF 내보내기</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.free.4">인터넷 권한 없음 · 계정 없음</span></li>
+        </ul>
+        <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.snappt.app" rel="noopener" data-i18n="plan.free.cta">무료로 시작하기</a>
+      </article>
+
+      <article class="card plan reveal d1" aria-labelledby="p-month">
+        <h3 id="p-month" data-i18n="plan.month">Premium 월간</h3>
+        <p class="price">₩4,900<small data-i18n="plan.month.per">/월</small></p>
+        <p class="term" data-i18n="plan.month.term">매월 결제 · 언제든 해지</p>
+        <ul class="feats">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.p.1">무제한 촬영</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.p.2">편집 가능한 PowerPoint</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.p.3">AI 정리 (지원 기기에서)</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.p.4">슬라이드 바뀌면 자동 촬영</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.p.5">중복 컷 정리</span></li>
+        </ul>
+        <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.snappt.app" rel="noopener" data-i18n="plan.month.cta">월간으로 시작</a>
+      </article>
+
+      <article class="card plan life reveal d2" aria-labelledby="p-life">
+        <span class="ribbon" data-i18n="plan.life.badge">추천 · 4개월 값으로 평생</span>
+        <h3 id="p-life" data-i18n="plan.life">Premium 평생</h3>
+        <p class="price">₩19,000</p>
+        <p class="term" data-i18n="plan.life.term">1회 결제 · 자동 갱신 없음</p>
+        <div class="cmp" id="cmp" role="group" aria-label="1년 비용 비교" data-i18n-attr="aria-label:plan.cmp">
+          <div class="bar"><span data-i18n="plan.cmp.m">월간 1년</span><i class="w100"></i><b>₩58,800</b></div>
+          <div class="bar me"><span data-i18n="plan.cmp.l">평생</span><i class="w32"></i><b>₩19,000</b></div>
+          <span class="save" data-i18n="plan.cmp.save">첫 1년만 따져도 ₩39,800 절약</span>
+        </div>
+        <ul class="feats">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span class="hook" data-i18n="plan.life.1">Premium 전체 기능, 평생</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.p.1">무제한 촬영</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.p.2">편집 가능한 PowerPoint</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.p.3">AI 정리 (지원 기기에서)</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan.p.45">자동 촬영 · 중복 컷 정리</span></li>
+        </ul>
+        <a class="btn btn-pri" href="https://play.google.com/store/apps/details?id=com.snappt.app" rel="noopener" data-i18n="plan.life.cta">평생 이용권 받기</a>
+      </article>
+    </div>
+    <p class="pnote" data-i18n="price.note">표시 가격은 대한민국 기준(KRW)이며, 국가와 스토어에 따라 다를 수 있습니다. 결제는 Google Play에서 처리됩니다.</p>
+  </div>
+</section>
+
+<!-- ============ COMPARE ============ -->
+<section class="section pt0" aria-labelledby="cmp-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow" data-i18n="cmp.eyebrow">비교</span>
+      <h2 id="cmp-title" data-i18n="cmp.title">무엇이 다른가요?</h2>
+    </div>
+    <div class="tbl-wrap reveal" tabindex="0" role="group" aria-label="비교표 (좌우로 스크롤)" data-i18n-attr="aria-label:cmp.scroll">
+      <table>
+        <caption class="sr" data-i18n="cmp.caption">Snappt와 일반 스캐너 앱, 클라우드 AI 노트앱 비교</caption>
+        <thead><tr><th scope="col"><span class="sr" data-i18n="cmp.col0">기능</span></th><th scope="col" class="me">Snappt</th><th scope="col" data-i18n="cmp.col2">일반 스캐너 앱</th><th scope="col" data-i18n="cmp.col3">클라우드 AI 노트앱</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-i18n="cmp.r1">인터넷 없이 모든 처리</th>
+            <td class="me"><span class="y"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="cmp.r1a">권한 자체가 없음</span></span></td>
+            <td><span class="p"><svg class="ico" aria-hidden="true"><use href="#i-part"/></svg><span data-i18n="cmp.r1b">기능에 따라 업로드</span></span></td>
+            <td><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="cmp.r1c">서버에서 처리</span></span></td></tr>
+          <tr><th scope="row" data-i18n="cmp.r2">계정 없이 사용</th>
+            <td class="me"><span class="y"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="yes">예</span></span></td>
+            <td><span class="p"><svg class="ico" aria-hidden="true"><use href="#i-part"/></svg><span data-i18n="cmp.r2b">로그인 요구가 흔함</span></span></td>
+            <td><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="cmp.r2c">계정 필요</span></span></td></tr>
+          <tr><th scope="row" data-i18n="cmp.r3">슬라이드 자동 검출·반듯 보정</th>
+            <td class="me"><span class="y"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="yes">예</span></span></td>
+            <td><span class="y"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="cmp.r3b">문서 위주</span></span></td>
+            <td><span class="p"><svg class="ico" aria-hidden="true"><use href="#i-part"/></svg><span data-i18n="cmp.some">일부</span></span></td></tr>
+          <tr><th scope="row" data-i18n="cmp.r4">편집형 PPT (텍스트 상자·원래 색)</th>
+            <td class="me"><span class="y"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="yes">예</span></span></td>
+            <td><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="cmp.r4b">대개 이미지·PDF</span></span></td>
+            <td><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="cmp.r4c">텍스트 노트</span></span></td></tr>
+          <tr><th scope="row" data-i18n="cmp.r5">슬라이드 바뀌면 자동 촬영</th>
+            <td class="me"><span class="y"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="yes">예</span></span></td>
+            <td><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="cmp.rare">드묾</span></span></td>
+            <td><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="cmp.rare">드묾</span></span></td></tr>
+          <tr><th scope="row" data-i18n="cmp.r6">중복 컷 정리 (가장 선명한 컷)</th>
+            <td class="me"><span class="y"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="yes">예</span></span></td>
+            <td><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="cmp.rare">드묾</span></span></td>
+            <td><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="cmp.rare">드묾</span></span></td></tr>
+          <tr><th scope="row" data-i18n="cmp.r7">AI 요약·퀴즈</th>
+            <td class="me"><span class="y"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="cmp.r7a">기기 안에서 (지원 기기)</span></span></td>
+            <td><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="cmp.rare">드묾</span></span></td>
+            <td><span class="p"><svg class="ico" aria-hidden="true"><use href="#i-part"/></svg><span data-i18n="cmp.r7c">클라우드 업로드 필요</span></span></td></tr>
+          <tr><th scope="row" data-i18n="cmp.r8">행사 촬영 정책 존중</th>
+            <td class="me"><span class="y"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="yes">예</span></span></td>
+            <td><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="cmp.rare">드묾</span></span></td>
+            <td><span class="n"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg><span data-i18n="cmp.rare">드묾</span></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tnote" data-i18n="cmp.note">일반적인 앱 유형을 비교한 것으로 특정 제품을 가리키지 않으며, 제품마다 다를 수 있습니다.</p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section pt0" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="head reveal"><h2 id="faq-title" data-i18n="faq.title">자주 묻는 질문</h2></div>
+    <div class="faq">
+      <details class="reveal"><summary data-i18n="q1">정말 인터넷 권한이 없나요?</summary>
+        <p data-i18n="a1">네. 출시용 Android 앱은 <code>INTERNET</code> 권한을 선언하지 않아 네트워크에 접속할 수 없습니다. 촬영, 보정, 글자 인식, 내보내기, 지원 기기의 AI 정리까지 모두 휴대폰 안에서 처리됩니다.</p></details>
+      <details class="reveal"><summary data-i18n="q2">무료로 어디까지 쓸 수 있나요?</summary>
+        <p data-i18n="a2">세션당 최대 20장까지 촬영하고 PDF로 내보낼 수 있습니다. 무제한 촬영, 편집형 PowerPoint, AI 정리(지원 기기에서), 자동 촬영, 중복 컷 정리는 Premium 기능입니다.</p></details>
+      <details class="reveal"><summary data-i18n="q3">월간과 평생, 무엇이 다른가요?</summary>
+        <p data-i18n="a3">기능은 같습니다. 월간은 ₩4,900/월, 평생은 ₩19,000 1회 결제로 4개월 값이면 계속 쓸 수 있습니다. 월간을 1년 쓰면 ₩58,800입니다.</p></details>
+      <details class="reveal"><summary data-i18n="q4">AI 정리는 어떤 기기에서 되나요?</summary>
+        <p data-i18n="a4">온디바이스 Gemini Nano를 지원하는 최신 Galaxy·Pixel 플래그십에서 동작합니다. iPhone은 이후 Apple Intelligence로 지원할 예정입니다. 지원하지 않는 기기에서도 촬영·보정·글자 인식·내보내기는 그대로 쓸 수 있습니다.</p></details>
+      <details class="reveal"><summary data-i18n="q5">어떤 언어의 글자를 인식하나요?</summary>
+        <p data-i18n="a5">한국어, 영어, 일본어, 중국어 4개 언어입니다. 인식은 모두 기기 안에서 이뤄집니다.</p></details>
+      <details class="reveal"><summary data-i18n="q6">촬영이 금지된 행사에서는요?</summary>
+        <p data-i18n="a6">주최자가 촬영을 막은 행사에서는 카메라가 열리지 않습니다. 그 밖의 경우에도 행사와 발표자의 촬영 정책을 먼저 확인하고, 담은 자료를 동의 없이 공유하지 마세요. 행사 주최자라면 <a href="mailto:seonwooyi@gmail.com?subject=%5BSnappt%5D%20%ED%96%89%EC%82%AC%20%EC%B4%AC%EC%98%81%20%EC%A0%95%EC%B1%85%20%EC%9A%94%EC%B2%AD">이메일로 문의</a>해 주세요.</p></details>
+      <details class="reveal"><summary data-i18n="q7">iPhone 버전은 언제 나오나요?</summary>
+        <p data-i18n="a7">iOS 버전을 준비하고 있습니다. Google Play 버전이 먼저 출시됩니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section aria-labelledby="final-title">
+  <div class="wrap">
+    <div class="final reveal">
+      <h2 id="final-title" data-i18n="final.title">다음 세미나는,<br>사진첩 대신 Snappt에</h2>
+      <p data-i18n="final.sub">인터넷 권한 없이, 계정 없이. 찍은 슬라이드는 휴대폰 안에만 남습니다.</p>
+      <div class="cta-row">
+        <a class="btn play" href="https://play.google.com/store/apps/details?id=com.snappt.app" rel="noopener">
+          <svg class="ico pi" aria-hidden="true"><use href="#i-play"/></svg>
+          <span><small data-i18n="cta.soon">곧 출시 · 사전 등록</small><b data-i18n="cta.play">Google Play에서 받기</b></span>
+        </a>
+        <button class="btn btn-ghost" type="button" data-share><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg><span data-i18n="share.friend">친구에게 공유</span></button>
+      </div>
+      <p class="note mt14" data-i18n="cta.iosnote">iOS 버전은 준비 중입니다.</p>
+    </div>
+  </div>
+</section>
 </main>
 
-<!-- ============ DARK FOOTER ============ -->
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-grid">
+    <div class="fgrid">
       <div>
-        <a class="brand" href="#top"><span class="logo" aria-hidden="true"></span>Snappt</a>
-        <p class="foot-tag" data-i18n="ft.tagline">세미나·강의를 담는 조용한 슬라이드 스캐너. 서버 없이, 계정 없이, 기기 안에서.</p>
+        <a class="brand" href="#top"><span class="logo" aria-hidden="true"></span>Snappt <span class="ko-name">스냅피티</span></a>
+        <p class="ftag" data-i18n="ft.tag">강의·컨퍼런스 슬라이드를 위한 조용한 스캐너. 서버 없이, 계정 없이, 기기 안에서.</p>
       </div>
-      <nav class="foot-links" aria-label="푸터 링크">
+      <nav class="flinks" aria-label="푸터 링크" data-i18n-attr="aria-label:ft.label">
         <a href="privacy.html" data-i18n="ft.privacy">개인정보 처리방침</a>
         <a href="mailto:seonwooyi@gmail.com" data-i18n="ft.contact">문의하기</a>
-        <a href="mailto:seonwooyi@gmail.com?subject=%5BSnappt%5D%20%ED%96%89%EC%82%AC%20%EC%B4%AC%EC%98%81%20%EC%A0%95%EC%B1%85%20%EC%9A%94%EC%B2%AD" data-i18n="ft.organizer">행사 주최자 정책 문의</a>
+        <a href="mailto:seonwooyi@gmail.com?subject=%5BSnappt%5D%20%ED%96%89%EC%82%AC%20%EC%B4%AC%EC%98%81%20%EC%A0%95%EC%B1%85%20%EC%9A%94%EC%B2%AD" data-i18n="ft.org">행사 주최자 정책 문의</a>
       </nav>
     </div>
-    <div class="foot-base">
-      <span>© 2026 스냅피티 (Snappt)</span>
-      <span data-i18n="ft.note">스냅피티 앱은 네트워크 통신이 없습니다. 이 웹사이트도 쿠키를 사용하지 않습니다.</span>
+    <div class="fbase">
+      <span>© 2026 스냅피티 (Snappt) · <a href="mailto:seonwooyi@gmail.com">seonwooyi@gmail.com</a></span>
+      <span data-i18n="ft.note">이 웹사이트는 쿠키와 분석 도구를 사용하지 않습니다.</span>
     </div>
   </div>
 </footer>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
 (function(){
 "use strict";
-var TITLES={
- ko:"스냅피티 (Snappt) — 세미나 슬라이드를 조용히, 반듯하게",
- en:"Snappt — Capture seminar slides, straight and silent",
- ja:"Snappt — セミナーのスライドを静かに、まっすぐ",
- zh:"Snappt — 安静捕捉研讨会幻灯片，自动摆正"};
-var HTML_LANG={ko:"ko",en:"en",ja:"ja",zh:"zh-Hans"};
-var D={
-en:{
- "nav.features":"Features","nav.privacy":"Privacy","nav.pricing":"Pricing","nav.faq":"FAQ",
- "hero.eyebrow":"Slide scanner for iOS",
- "hero.title":"Every slide from the seminar. Straight. Silent. Yours.",
- "hero.sub":"Snappt is an iOS app that captures presentation slides at lectures, seminars and conferences, auto-crops and corrects perspective the moment you shoot, and exports PDF or editable PowerPoint. No server, no account.",
- "hero.cta.appstore":"Download on the App Store","hero.cta.learn":"See the features",
- "hero.note":"Free download · No account · No network traffic",
- "mock.session":"Session · Afternoon seminar","mock.caption":"Auto-crop + perspective fix at capture",
- "features.title":"Open. Frame. Shoot. Done.",
- "features.sub":"From distraction-free capture to finished documents, the whole pipeline runs on your phone.",
- "f1.title":"Auto-straight capture",
- "f1.body":"Line the slide up in the guide frame and shoot — Snappt crops just the slide and corrects perspective the instant you capture. Flash and torch stay off, so the lecture is never disturbed.",
- "f2.title":"Organize and refine",
- "f2.body":"Captures are grouped into named sessions. Blurry shots are flagged with a sharpness score so you can retake them on the spot, and reordering and deleting keep each session tidy.",
- "f3.title":"Export PDF and editable PPT",
- "f3.body":"Export finished sessions as PDF. With Premium, get editable PowerPoint with text rebuilt as real, editable elements — Korean and English OCR runs entirely on your device.",
- "pb.title":"Your slides never leave your device",
- "pb.sub":"Snappt collects no personal data. Store privacy label: Data Not Collected.",
- "pb1.title":"No server, no account",
- "pb1.body":"There is no server and no sign-in. Snappt never collects your name, email, location or advertising ID, and ships without analytics, ad SDKs or crash reporters.",
- "pb2.title":"On-device encryption",
- "pb2.body":"Captures are stored AES-256-GCM encrypted in the app's private area — never in your camera roll. The encryption key lives in the iOS Keychain.",
- "pb3.title":"On-device processing",
- "pb3.body":"Straightening, PDF conversion and Korean/English text recognition (iOS Vision) all happen on your device. One tap on the Home screen deletes everything.",
- "pb.link":"Read the full privacy policy →",
- "pr.title":"No subscription. Ever.",
- "pr.sub":"The core is free. Premium is one payment, yours for life.",
- "free.name":"Free","free.tag":"The complete core flow",
- "free.f1":"Auto-straight capture, unlimited","free.f2":"Session organizing and blur detection",
- "free.f3":"PDF export",
- "free.cta":"Start for free",
- "prem.badge":"Not a subscription","prem.term":"Lifetime · one-time purchase · no renewals",
- "prem.f1":"Editable PowerPoint export","prem.f2":"Text rebuilt as editable elements",
- "prem.f3":"Korean and English on-device OCR","prem.f4":"Everything in Free",
- "prem.cta":"Unlock in the app",
- "prem.note":"Price shown is for the South Korean App Store and may vary by region.",
- "faq.title":"Frequently asked questions",
- "q1":"Do you really collect no data at all?",
- "a1":"Really — none. Snappt has no server and sends no user data over the network. Captures and session data are stored encrypted in the app's private area on your device, and the app ships without analytics, ads or crash-reporter SDKs. Deleting the app removes the data and keys with it.",
- "q2":"How do I know if capturing is allowed?",
- "a2":"That is on you. Snappt does not verify or guarantee permission on your behalf. Check the event's and the speaker's capture policy first, and don't use it where capturing is prohibited. Don't share or redistribute what you capture without consent. If you organize an event and want use restricted there, get in touch.",
- "q3":"Is it really not a subscription?",
- "a3":"It is not. Premium is a single App Store purchase (₩19,900) that unlocks the feature for life — no auto-renewal, no further charges. The free features (capture, organizing, PDF export) stay free.",
- "q4":"Can the shutter sound be fully silenced?",
- "a4":"Snappt keeps flash and torch off at all times and asks the device to mute the shutter sound. The shutter sound itself follows the device maker's and sales region's policy, so complete silence cannot be guaranteed on every device.",
- "ft.tagline":"The quiet slide scanner for seminars and lectures. No server, no account — everything on your device.",
- "ft.privacy":"Privacy Policy","ft.contact":"Contact",
- "ft.organizer":"Event organizer policy requests",
- "ft.note":"The Snappt app makes no network calls. This website sets no cookies either."
-},
-ja:{
- "nav.features":"機能","nav.privacy":"プライバシー","nav.pricing":"価格","nav.faq":"FAQ",
- "hero.eyebrow":"iOS向けスライドスキャナー",
- "hero.title":"セミナーのすべてのスライドを、静かにまっすぐ。",
- "hero.sub":"Snapptは、講義・セミナー・カンファレンスの発表スライドを撮影と同時に自動で切り抜き、遠近を補正してまっすぐ保存し、PDFや編集可能なPowerPointに書き出すiOSアプリです。サーバーもアカウントも不要です。",
- "hero.cta.appstore":"App Storeでダウンロード","hero.cta.learn":"機能を見る",
- "hero.note":"無料ダウンロード · アカウント不要 · 通信なし",
- "mock.session":"セッション · 午後のセミナー","mock.caption":"撮影と同時に自動切り抜き＋遠近補正",
- "features.title":"開いて、合わせて、撮るだけです。",
- "features.sub":"発表を妨げない撮影から資料化まで、すべて端末内で完結します。",
- "f1.title":"自動でまっすぐ撮影",
- "f1.body":"ガイド枠にスライドを合わせて撮影すると、その瞬間にスライドだけを切り抜き、遠近を補正してまっすぐ保存します。フラッシュとライトは常にオフ。講義の流れを妨げません。",
- "f2.title":"セッション整理・補正",
- "f2.body":"撮影データは名前を付けたセッション単位で整理されます。ぶれたカットは鮮明度スコアで表示され、その場で撮り直せます。並べ替えと削除でセッションをきれいに整えられます。",
- "f3.title":"PDF・編集可能PPT書き出し",
- "f3.body":"確認を終えたセッションはPDFに書き出せます。Premiumでは、テキストを編集可能な要素として再構成した編集可能PowerPointにも対応。韓国語・英語の文字認識まで、すべて端末内で処理します。",
- "pb.title":"スライドは端末の外に出ません",
- "pb.sub":"Snapptは個人情報を一切収集しません。ストアのプライバシー表示は「データ収集なし」です。",
- "pb1.title":"サーバーなし・アカウントなし",
- "pb1.body":"サーバーを運用せず、ログインもありません。氏名・メール・位置情報・広告IDを収集せず、分析ツール・広告SDK・クラッシュレポーターも含まれていません。",
- "pb2.title":"端末内で暗号化",
- "pb2.body":"撮影データはカメラロールではなく、アプリ専用領域にAES-256-GCMで暗号化して保存されます。暗号鍵はiOSキーチェーンが保管します。",
- "pb3.title":"端末内で処理",
- "pb3.body":"自動補正、PDF変換、韓国語・英語の文字認識(iOS Vision)まで、すべて端末内で処理されます。削除もホーム画面からワンタップで完了します。",
- "pb.link":"プライバシーポリシー全文を見る →",
- "pr.title":"サブスクリプションはありません",
- "pr.sub":"基本機能は無料。Premiumは一度の購入で、永久にご利用いただけます。",
- "free.name":"無料","free.tag":"基本フローをすべて収録",
- "free.f1":"自動まっすぐ撮影 · 無制限","free.f2":"セッション整理 · ぶれ検出",
- "free.f3":"PDF書き出し",
- "free.cta":"無料ではじめる",
- "prem.badge":"サブスクではありません","prem.term":"買い切り · 1回のみのお支払い · 自動更新なし",
- "prem.f1":"編集可能PowerPoint書き出し","prem.f2":"テキストを編集可能な要素として再構成",
- "prem.f3":"韓国語・英語の端末内OCR","prem.f4":"無料機能もすべて含む",
- "prem.cta":"アプリ内で購入",
- "prem.note":"表示価格は韓国App Storeのものです。地域により異なる場合があります。",
- "faq.title":"よくあるご質問",
- "q1":"本当に何のデータも収集しないのですか？",
- "a1":"はい。Snapptにはサーバーがなく、ユーザーデータをネットワークに送信しません。撮影データとセッション情報は端末内のアプリ専用領域に暗号化して保存され、分析・広告・クラッシュレポートのSDKも含まれていません。アプリを削除すると、データと鍵も一緒に消去されます。",
- "q2":"撮影してよいかはどう確認しますか？",
- "a2":"確認は利用者ご自身の責任です。Snapptは撮影の可否を代わりに確認・保証しません。イベントと登壇者が定めた撮影ポリシーを先にご確認いただき、撮影が禁止されている場では使用しないでください。撮影した資料を同意なく共有・配布しないでください。イベント主催者の方で特定のイベントでの利用制限をご希望の場合はご連絡ください。",
- "q3":"本当にサブスクリプションではないのですか？",
- "a3":"はい、違います。PremiumはApp Storeでの1回のお支払い（₩19,900）で永久にご利用いただける買い切りで、自動更新や追加課金はありません。撮影・整理・PDF書き出しなどの無料機能は、これからも無料です。",
- "q4":"シャッター音は完全に消せますか？",
- "a4":"Snapptはフラッシュとライトを常にオフにし、シャッター音のミュートを端末に要求します。ただしシャッター音は端末メーカーと販売地域のポリシーに従うため、すべての端末で完全な無音を保証するものではありません。",
- "ft.tagline":"セミナー・講義のための静かなスライドスキャナー。サーバーなし、アカウントなし、すべて端末内で。",
- "ft.privacy":"プライバシーポリシー","ft.contact":"お問い合わせ",
- "ft.organizer":"イベント主催者のポリシー申請",
- "ft.note":"Snapptアプリはネットワーク通信を行いません。このウェブサイトもCookieを使用しません。"
-},
-zh:{
- "nav.features":"功能","nav.privacy":"隐私","nav.pricing":"价格","nav.faq":"常见问题",
- "hero.eyebrow":"iOS 幻灯片扫描应用",
- "hero.title":"安静地留下研讨会上的每一页幻灯片，自动摆正。",
- "hero.sub":"Snappt 是一款 iOS 应用：在讲座、研讨会和会议现场拍摄演示幻灯片，拍摄瞬间自动裁剪并校正透视，可导出 PDF 或可编辑的 PowerPoint。无服务器，无需账户。",
- "hero.cta.appstore":"在 App Store 下载","hero.cta.learn":"了解功能",
- "hero.note":"免费下载 · 无需账户 · 无网络传输",
- "mock.session":"会话 · 下午研讨会","mock.caption":"拍摄即自动裁剪并校正透视",
- "features.title":"打开、对准、拍摄，就这么简单。",
- "features.sub":"从不打扰演讲的拍摄到成品文档，全流程都在您的手机上完成。",
- "f1.title":"自动摆正拍摄",
- "f1.body":"将幻灯片对准取景框并拍摄，Snappt 会在拍摄瞬间只裁剪出幻灯片并校正透视，摆正保存。闪光灯和手电筒始终关闭，绝不打扰讲座进行。",
- "f2.title":"会话整理与修正",
- "f2.body":"拍摄内容按自定义命名的会话自动归组。模糊的照片会以清晰度评分标出，方便当场重拍；通过排序和删除，让每个会话保持整洁。",
- "f3.title":"导出 PDF 与可编辑 PPT",
- "f3.body":"审阅完成的会话可导出为 PDF。升级 Premium 后，还可导出将文字重建为可编辑元素的 PowerPoint——韩语和英语文字识别全部在设备端完成。",
- "pb.title":"您的幻灯片绝不离开设备",
- "pb.sub":"Snappt 不收集任何个人信息。商店隐私标签为“不收集数据”。",
- "pb1.title":"无服务器 · 无账户",
- "pb1.body":"不运营服务器，也无需登录。不收集姓名、邮箱、位置或广告 ID，应用中不含分析工具、广告 SDK 或崩溃报告组件。",
- "pb2.title":"设备端加密",
- "pb2.body":"拍摄内容以 AES-256-GCM 加密保存在应用专属区域，而非相册。加密密钥由 iOS 钥匙串保管。",
- "pb3.title":"全部本地处理",
- "pb3.body":"自动校正、PDF 转换、韩英文字识别（iOS Vision）全部在设备端完成。在主屏幕上一键即可删除全部数据。",
- "pb.link":"查看完整隐私政策 →",
- "pr.title":"没有订阅，永远没有",
- "pr.sub":"核心功能免费，Premium 一次付费，终身使用。",
- "free.name":"免费","free.tag":"涵盖全部核心流程",
- "free.f1":"自动摆正拍摄 · 不限张数","free.f2":"会话整理 · 模糊检测",
- "free.f3":"导出 PDF",
- "free.cta":"免费开始",
- "prem.badge":"非订阅","prem.term":"终身使用 · 一次性付费 · 无自动续费",
- "prem.f1":"导出可编辑 PowerPoint","prem.f2":"文字重建为可编辑元素",
- "prem.f3":"韩语与英语设备端 OCR","prem.f4":"包含全部免费功能",
- "prem.cta":"在应用内解锁",
- "prem.note":"所示价格为韩国 App Store 定价，各地区可能有所不同。",
- "faq.title":"常见问题",
- "q1":"真的不收集任何数据吗？",
- "a1":"是的。Snappt 没有服务器，不会通过网络传输任何用户数据。拍摄内容与会话信息均加密保存在设备内的应用专属区域，应用中也不含分析、广告或崩溃报告 SDK。删除应用时，数据和密钥会一并清除。",
- "q2":"如何确认是否可以拍摄？",
- "a2":"这由您自行确认。Snappt 不会代您确认或担保拍摄权限。请先确认活动与演讲者的拍摄政策，禁止拍摄的场合请勿使用，未经同意请勿分享或散布所拍摄的资料。若您是活动主办方并希望限制在特定活动中的使用，请与我们联系。",
- "q3":"真的不是订阅吗？",
- "a3":"不是订阅。Premium 是 App Store 一次性付费（₩19,900）的终身解锁，没有自动续费，也没有后续收费。拍摄、整理、PDF 导出等免费功能将一直免费。",
- "q4":"快门声可以完全关闭吗？",
- "a4":"Snappt 始终关闭闪光灯和手电筒，并向设备请求关闭快门声。但快门声最终取决于设备厂商与销售地区的政策，因此无法保证在所有设备上完全静音。",
- "ft.tagline":"为研讨会与课堂而生的安静幻灯片扫描应用。无服务器，无账户，一切都在您的设备上。",
- "ft.privacy":"隐私政策","ft.contact":"联系我们",
- "ft.organizer":"活动主办方政策申请",
- "ft.note":"Snappt 应用不进行任何网络通信。本网站同样不使用 Cookie。"
-}};
-var els=document.querySelectorAll("[data-i18n]");
-var ko={};
-els.forEach(function(el){ko[el.getAttribute("data-i18n")]=el.textContent;});
-D.ko=ko;
-function norm(x){
- x=String(x||"").toLowerCase();
- if(x.indexOf("zh")===0)return "zh";
- x=x.slice(0,2);
- return (x==="ko"||x==="en"||x==="ja")?x:"";
+var doc=document.documentElement;
+var URL_="https://seonwooyi.github.io/snappt/";
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- i18n ---------- */
+var EN={
+"skip":"Skip to content","nav.label":"Main menu","nav.how":"How it works","nav.features":"Features","nav.privacy":"Privacy","nav.pricing":"Pricing","nav.faq":"FAQ",
+"share.btn":"Share with a friend","share.cta":"Share with a friend in the same class","share.friend":"Share with a friend",
+"share.text":"Snappt turns slide photos into editable PowerPoint — fully on-device, no internet permission.",
+"share.copied":"Link copied","share.fail":"Copy this link: ",
+"hero.eyebrow":"The slide scanner with no internet permission",
+"hero.title":"Your slides never leave your phone.<br><em>Not a single byte.</em>",
+"hero.sub":"Snappt finds and straightens presentation slides the moment you shoot them at lectures and conferences, reads the text, and builds a PDF or an <strong>editable PowerPoint</strong>. Everything happens on your phone — the Android app has no internet permission at all.",
+"cta.soon":"Coming soon · Pre-register","cta.play":"Get it on Google Play","cta.ios":"iOS in progress","cta.iosnote":"The iOS version is in progress.",
+"trust.1":"No internet permission","trust.2":"No account","trust.3":"No data collected",
+"mock.alt":"Phone screen example: the corners of a tilted slide are detected and straightened into a clean rectangle, then the text turns into editable text boxes.",
+"mock.auto":"Auto-capture on","mock.offline":"Offline","mock.s1":"Finding the slide…","mock.s2":"Straightening","mock.s3":"Turning text into editable boxes","mock.count":"Session · Afternoon lecture",
+"float.1":"0 internet permissions","float.2":".pptx · editable text",
+"slide.t":"Climate data review","slide.b1":"Data collection","slide.b2":"Regional trends","slide.b3":"Next steps",
+"stats.label":"Snappt in numbers","stat.1":"of data sent off your device","stat.unit2":"","stat.2":"accounts required","stat.unit3":"languages","stat.3":"text recognition (KO·EN·JA·ZH)","stat.unit4":"shots","stat.4":"free per session",
+"prob.eyebrow":"Sound familiar?","prob.title":"Slide photos pile up,<br>but you never use them",
+"prob.1.t":"Lost in your camera roll","prob.1.b":"Hundreds of tilted, shaky slide photos mixed in with selfies and receipts — impossible to find when you need them.",
+"prob.2.t":"Retyping everything","prob.2.b":"Text in a photo can't be copied or edited, so turning it into slides means typing it all again.",
+"prob.3.t":"Uneasy about cloud uploads","prob.3.b":"Uploading internal seminars or unreleased talks to someone else's server for conversion just doesn't feel right.",
+"how.eyebrow":"How it works","how.title":"Point, shoot, export. Done.",
+"how.1.t":"Point at the screen","how.1.b":"Tap the shutter — or just keep your phone pointed at the screen. When the slide changes, Snappt captures it for you.",
+"how.2.t":"Find, straighten, read","how.2.b":"Snappt finds the slide edges, straightens it, and reads Korean, English, Japanese and Chinese text on the device.",
+"how.3.t":"PDF or editable PPT","how.3.b":"PDF is free. With Premium, export a .pptx where text becomes real text boxes in their original colours.",
+"ba.eyebrow":"Before & after","ba.title":"From a crooked photo<br>to a slide you can edit","ba.sub":"Text becomes editable text boxes in the original colour, with the slide's artwork kept underneath.",
+"ba.altAfter":"Snappt result: a straightened slide with editable text boxes","ba.chip":"T  Editable text","ba.before":"Original photo","ba.after":"Snappt result","ba.range":"Before and after comparison slider","ba.cap":"Drag left and right to compare",
+"feat.eyebrow":"Features","feat.title":"Focus on the talk.<br>Snappt does the tidying.",
+"f.ppt.t":"Editable PowerPoint","f.ppt.b":"Recognised text becomes real text boxes in the original colour, layered over the slide's artwork. Fix typos, copy, or paste into your own deck right away.","f.ppt.m1":"Text boxes","f.ppt.m2":"Original text colour","f.ppt.m3":"Artwork preserved",
+"tag.supported":"On supported devices","tag.new":"NEW",
+"f.ai.t":"AI Tidy-up","f.ai.b":"Turns recognised lines into a structured outline (title and bullets), a summary and review quiz cards. It runs on on-device Gemini Nano on recent Galaxy and Pixel flagships, so this never leaves your phone either. iPhone support via Apple Intelligence is planned.","f.ai.m1":"Outline","f.ai.m2":"Summary","f.ai.m3":"Quiz cards",
+"f.auto.t":"Auto-capture on slide change","f.auto.b":"Hands-free mode: keep your phone pointed at the screen and Snappt captures every new slide as it appears.",
+"f.dup.t":"Duplicate cleanup","f.dup.b":"Shot the same slide several times? Snappt keeps only the sharpest frame.",
+"f.blur.t":"Instant blur warning","f.blur.b":"A shaky shot is flagged right away, so you can retake it before the slide moves on.",
+"f.lang.t":"4 languages","f.lang.b":"Reads slides from conferences abroad, right on the device.",
+"f.pdf.t":"PDF export — free","f.pdf.b":"Bundle a session's straightened slides into a single PDF. For organising lecture notes, the free plan is plenty.",
+"f.pol.t":"Respects event photo policies","f.pol.b":"At events where the organiser has blocked capture, the camera won't open. The app honours speakers' and organisers' decisions first.",
+"priv.eyebrow":"Our #1 promise","priv.title":"Not a promise — a design:<br>an app with no internet permission",
+"priv.sub":"An Android app must declare the <code>INTERNET</code> permission to use the network. The release build of Snappt doesn't declare it at all. Even if it wanted to send something, it couldn't.",
+"priv.alt":"Data trying to leave the phone is stopped by a wall and bounces back",
+"priv.1.t":"No internet permission","priv.1.b":"The release Android app has no permission to reach the network. Photos, recognised text and AI results stay on your phone.",
+"priv.2.t":"No account · No server","priv.2.b":"No sign-in, no sign-up, no backend. Install it and start shooting.",
+"priv.3.t":"No tracking","priv.3.b":"No analytics, no ad SDKs, no trackers. We can't know what you captured.",
+"priv.ds":"Google Play Data safety","priv.ds1":"No data collected","priv.ds2":"No data shared with third parties","priv.link":"Read the full privacy policy (Korean) →",
+"price.eyebrow":"Pricing","price.title":"Start free.<br>Pay once, for life, if you need more.","price.sub":"PDF is free. Editable PPT and unlimited captures come with Premium.",
+"plan.free":"Free","plan.free.term":"Core features · No time limit","plan.free.1":"Up to 20 captures per session","plan.free.2":"Automatic slide detection and straightening","plan.free.3":"PDF export","plan.free.4":"No internet permission · No account","plan.free.cta":"Start for free",
+"plan.month":"Premium Monthly","plan.month.per":"/mo","plan.month.term":"Billed monthly · Cancel anytime","plan.month.cta":"Start monthly",
+"plan.p.1":"Unlimited captures","plan.p.2":"Editable PowerPoint","plan.p.3":"AI Tidy-up (on supported devices)","plan.p.4":"Auto-capture on slide change","plan.p.5":"Duplicate cleanup","plan.p.45":"Auto-capture · Duplicate cleanup",
+"plan.life":"Premium Lifetime","plan.life.badge":"Recommended · Lifetime for 4 months' price","plan.life.term":"One-time payment · No renewal","plan.life.1":"All Premium features, for life","plan.life.cta":"Get lifetime access",
+"plan.cmp":"One-year cost comparison","plan.cmp.m":"Monthly, 1 year","plan.cmp.l":"Lifetime","plan.cmp.save":"Save ₩39,800 in the first year alone",
+"price.note":"Prices shown are for South Korea (KRW) and may vary by country and store. Payments are handled by Google Play.",
+"cmp.eyebrow":"Compare","cmp.title":"What's different?","cmp.scroll":"Comparison table (scrolls sideways)","cmp.caption":"Snappt compared with typical scanner apps and cloud AI note apps","cmp.col0":"Feature","cmp.col2":"Typical scanner app","cmp.col3":"Cloud AI note app",
+"cmp.r1":"All processing without internet","cmp.r1a":"No permission at all","cmp.r1b":"Uploads for some features","cmp.r1c":"Processed on servers",
+"cmp.r2":"Use without an account","yes":"Yes","cmp.r2b":"Sign-in often required","cmp.r2c":"Account required",
+"cmp.r3":"Auto slide detection & straightening","cmp.r3b":"Document-focused","cmp.some":"Some",
+"cmp.r4":"Editable PPT (text boxes, original colour)","cmp.r4b":"Usually image/PDF","cmp.r4c":"Text notes",
+"cmp.r5":"Auto-capture on slide change","cmp.rare":"Rare","cmp.r6":"Duplicate cleanup (sharpest frame)",
+"cmp.r7":"AI summary & quizzes","cmp.r7a":"On-device (supported devices)","cmp.r7c":"Requires cloud upload","cmp.r8":"Respects event photo policies",
+"cmp.note":"Compares typical app categories, not specific products. Individual products may differ.",
+"faq.title":"Frequently asked questions",
+"q1":"Does it really have no internet permission?","a1":"Yes. The release Android app doesn't declare the <code>INTERNET</code> permission, so it can't connect to the network. Capture, straightening, text recognition, export and AI Tidy-up on supported devices all happen on your phone.",
+"q2":"What can I do for free?","a2":"Capture up to 20 slides per session and export them as PDF. Unlimited captures, editable PowerPoint, AI Tidy-up (on supported devices), auto-capture and duplicate cleanup are Premium features.",
+"q3":"Monthly vs. lifetime — what's the difference?","a3":"The features are the same. Monthly is ₩4,900/month; lifetime is a one-time ₩19,000 — about four months' worth, yours to keep. A year of monthly costs ₩58,800.",
+"q4":"Which devices support AI Tidy-up?","a4":"It works on recent Galaxy and Pixel flagships that support on-device Gemini Nano. iPhone support via Apple Intelligence is planned. On other devices, capture, straightening, text recognition and export work as usual.",
+"q5":"Which languages does it recognise?","a5":"Four: Korean, English, Japanese and Chinese. Recognition happens entirely on the device.",
+"q6":"What about events where photos aren't allowed?","a6":"At events where the organiser has blocked capture, the camera won't open. In any case, check the event's and speaker's photo policy first and don't share captured material without consent. Organisers can <a href=\"mailto:seonwooyi@gmail.com?subject=%5BSnappt%5D%20Event%20capture%20policy\">contact us by email</a>.",
+"q7":"When is the iPhone version coming?","a7":"The iOS version is in progress. The Google Play version launches first.",
+"final.title":"Next seminar,<br>skip the camera roll — use Snappt","final.sub":"No internet permission, no account. Your slides stay on your phone.",
+"ft.tag":"A quiet scanner for lecture and conference slides. No server, no account — all on your device.","ft.label":"Footer links","ft.privacy":"Privacy policy","ft.contact":"Contact","ft.org":"Event organiser inquiries","ft.note":"This website uses no cookies or analytics."
+};
+var META={
+ ko:{t:document.title,d:document.querySelector('meta[name="description"]').getAttribute("content")},
+ en:{t:"Snappt — Slide scanner with no internet permission · Editable PPT",d:"Photograph lecture and conference slides; Snappt straightens them, reads the text and exports PDF or editable PowerPoint. All on-device — no internet permission, no account, no data collected."}
+};
+var KO={},KOA=[];
+var nodes=document.querySelectorAll("[data-i18n]");
+for(var i=0;i<nodes.length;i++){var k=nodes[i].getAttribute("data-i18n");if(!(k in KO))KO[k]=nodes[i].innerHTML;}
+var anodes=document.querySelectorAll("[data-i18n-attr]");
+for(i=0;i<anodes.length;i++){anodes[i].getAttribute("data-i18n-attr").split(";").forEach(function(p){var kv=p.split(":");KO[kv[1]]=KO[kv[1]]||anodes[i].getAttribute(kv[0]);});}
+KO["share.text"]="Snappt: 슬라이드 사진을 편집 가능한 PPT로 — 인터넷 권한 없이 기기 안에서만.";
+KO["share.copied"]="링크를 복사했어요";KO["share.fail"]="이 링크를 복사하세요: ";
+var lang="ko";
+function T(k){var d=lang==="en"?EN:KO;return (k in d)?d[k]:(KO[k]||"");}
+function apply(l){
+  lang=l;doc.lang=l;
+  for(var i=0;i<nodes.length;i++){var k=nodes[i].getAttribute("data-i18n");nodes[i].innerHTML=T(k);}
+  for(i=0;i<anodes.length;i++){var el=anodes[i];el.getAttribute("data-i18n-attr").split(";").forEach(function(p){var kv=p.split(":");el.setAttribute(kv[0],T(kv[1]));});}
+  document.title=META[l].t;document.querySelector('meta[name="description"]').setAttribute("content",META[l].d);
+  var bs=document.querySelectorAll("[data-lang]");for(i=0;i<bs.length;i++)bs[i].setAttribute("aria-pressed",String(bs[i].getAttribute("data-lang")===l));
 }
-function setLang(l){
- if(!D[l])l="ko";
- els.forEach(function(el){
-  var k=el.getAttribute("data-i18n");
-  var v=D[l][k];
-  if(v==null)v=ko[k];
-  if(v!=null)el.textContent=v;
- });
- document.documentElement.lang=HTML_LANG[l];
- document.title=TITLES[l];
- document.querySelectorAll(".lang").forEach(function(b){
-  var on=b.getAttribute("data-lang")===l;
-  b.classList.toggle("on",on);
-  b.setAttribute("aria-pressed",on?"true":"false");
- });
- try{localStorage.setItem("snappt-lang",l);}catch(e){}
+var saved=null;try{saved=localStorage.getItem("snappt.lang");}catch(e){}
+var initial=saved==="ko"||saved==="en"?saved:((navigator.language||"ko").toLowerCase().indexOf("ko")===0?"ko":"en");
+if(initial!=="ko")apply(initial);
+document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){var l=b.getAttribute("data-lang");apply(l);try{localStorage.setItem("snappt.lang",l);}catch(e){}});});
+
+/* ---------- share ---------- */
+var toastEl=document.getElementById("toast"),tt;
+function toast(m){toastEl.textContent=m;toastEl.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove("show");},2600);}
+function fallbackCopy(){
+  var ta=document.createElement("textarea");ta.value=URL_;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.top="0";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}
+  document.body.removeChild(ta);toast(ok?T("share.copied"):T("share.fail")+URL_);
 }
-document.querySelectorAll(".lang").forEach(function(b){
- b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"));});
-});
-var q=norm(new URLSearchParams(location.search).get("lang"));
-var s="";
-try{s=norm(localStorage.getItem("snappt-lang"));}catch(e){}
-var init=q||s||"ko";
-if(init!=="ko")setLang(init);
+function share(){
+  if(navigator.share){navigator.share({title:document.title,text:T("share.text"),url:URL_}).catch(function(){});return;}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(URL_).then(function(){toast(T("share.copied"));},fallbackCopy);}
+  else fallbackCopy();
+}
+document.querySelectorAll("[data-share]").forEach(function(b){b.addEventListener("click",share);});
+
+/* ---------- header border ---------- */
+var site=document.getElementById("site");
+function onScroll(){site.classList.toggle("scrolled",window.scrollY>8);}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+/* ---------- counters ---------- */
+function runCount(el){
+  var from=+el.getAttribute("data-from"),to=+el.getAttribute("data-to");
+  if(reduce||from===to){el.textContent=to.toLocaleString();return;}
+  var t0=null,dur=1400;
+  function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
+    el.textContent=Math.round(from+(to-from)*e).toLocaleString();if(p<1)requestAnimationFrame(step);}
+  el.textContent=from.toLocaleString();requestAnimationFrame(step);
+}
+
+/* ---------- before/after ---------- */
+var ba=document.getElementById("ba"),range=document.getElementById("baRange");
+function setPos(v){ba.style.setProperty("--pos",v+"%");}
+range.addEventListener("input",function(){hinted=true;setPos(range.value);});
+var hinted=false;
+function hint(){
+  if(hinted||reduce)return;hinted=true;var t0=null;
+  function step(t){if(!t0)t0=t;var p=(t-t0)/1800;if(p>=1){setPos(50);range.value=50;return;}
+    setPos(50+Math.sin(p*Math.PI*2)*18);requestAnimationFrame(step);}
+  requestAnimationFrame(step);
+}
+
+/* ---------- observers ---------- */
+var stage=document.getElementById("stage");
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;var el=e.target;el.classList.add("in");io.unobserve(el);
+    var c=el.querySelectorAll(".cnt");for(var j=0;j<c.length;j++)runCount(c[j]);
+    if(el===ba)setTimeout(hint,500);
+  });},{rootMargin:"0px 0px -8% 0px",threshold:.12});
+  document.querySelectorAll(".reveal,#cmp").forEach(function(el){io.observe(el);});
+  new IntersectionObserver(function(es){stage.classList.toggle("paused",!es[0].isIntersecting);}).observe(stage);
+}else{
+  document.querySelectorAll(".reveal,#cmp").forEach(function(el){el.classList.add("in");});
+}
+document.addEventListener("visibilitychange",function(){stage.classList.toggle("paused",document.hidden);});
 })();
 </script>
 </body>

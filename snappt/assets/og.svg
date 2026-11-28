@@ -1,0 +1,41 @@
+<!-- Open Graph image source (1200x630). og.jpg is rendered from this file (headless Chrome screenshot, then JPEG); re-export og.jpg whenever you edit it. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+<radialGradient id="a" cx=".15" cy=".1" r=".8"><stop offset="0" stop-color="#4f46e5" stop-opacity=".55"/><stop offset="1" stop-color="#4f46e5" stop-opacity="0"/></radialGradient>
+<radialGradient id="b" cx=".95" cy=".95" r=".7"><stop offset="0" stop-color="#14b8a6" stop-opacity=".45"/><stop offset="1" stop-color="#14b8a6" stop-opacity="0"/></radialGradient>
+<linearGradient id="k" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#14b8a6"/></linearGradient>
+</defs>
+<rect width="1200" height="630" fill="#0b0c14"/>
+<rect width="1200" height="630" fill="url(#a)"/>
+<rect width="1200" height="630" fill="url(#b)"/>
+<g font-family="Apple SD Gothic Neo, Noto Sans KR, Pretendard, sans-serif" fill="#fff">
+<rect x="80" y="78" width="56" height="56" rx="14" fill="url(#k)"/>
+<rect x="93" y="94" width="30" height="22" rx="3" fill="none" stroke="#fff" stroke-width="3.5"/>
+<text x="152" y="118" font-size="34" font-weight="700">Snappt</text>
+<text x="80" y="250" font-size="66" font-weight="800" letter-spacing="-2">찍은 슬라이드는</text>
+<text x="80" y="335" font-size="66" font-weight="800" letter-spacing="-2">기기 밖으로 나가지 않습니다</text>
+<text x="80" y="408" font-size="30" fill="#c7cbe0">슬라이드 촬영 → 반듯하게 → 편집 가능한 PPT · PDF</text>
+<g font-size="24" font-weight="600">
+<rect x="80" y="468" width="230" height="52" rx="26" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".25"/>
+<text x="195" y="502" text-anchor="middle">인터넷 권한 없음</text>
+<rect x="326" y="468" width="170" height="52" rx="26" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".25"/>
+<text x="411" y="502" text-anchor="middle">계정 없음</text>
+<rect x="512" y="468" width="230" height="52" rx="26" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".25"/>
+<text x="627" y="502" text-anchor="middle">데이터 수집 없음</text>
+</g>
+</g>
+<g transform="translate(905 150) rotate(-7)">
+<rect x="0" y="0" width="230" height="150" rx="8" fill="#f4f1ea" opacity=".35"/>
+</g>
+<g transform="translate(880 210)">
+<rect x="0" y="0" width="250" height="160" rx="10" fill="#ffffff"/>
+<rect x="18" y="22" width="130" height="16" rx="3" fill="#1e2a78"/>
+<rect x="18" y="56" width="150" height="9" rx="4" fill="#4b5563"/>
+<rect x="18" y="76" width="120" height="9" rx="4" fill="#4b5563"/>
+<rect x="18" y="96" width="140" height="9" rx="4" fill="#ea580c"/>
+<rect x="190" y="100" width="12" height="40" fill="#6366f1"/><rect x="208" y="80" width="12" height="60" fill="#14b8a6"/><rect x="226" y="110" width="12" height="30" fill="#6366f1"/>
+<g fill="none" stroke="#818cf8" stroke-width="2" stroke-dasharray="5 4"><rect x="12" y="16" width="142" height="28" rx="3"/><rect x="12" y="50" width="162" height="62" rx="3"/></g>
+<g fill="#818cf8"><rect x="-6" y="-6" width="12" height="12" rx="3"/><rect x="244" y="-6" width="12" height="12" rx="3"/><rect x="-6" y="154" width="12" height="12" rx="3"/><rect x="244" y="154" width="12" height="12" rx="3"/></g>
+</g>
+<text x="1005" y="420" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#a5b4fc">.pptx · 편집 가능</text>
+</svg>
