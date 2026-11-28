@@ -113,7 +113,7 @@ code { font-family: var(--mono); font-size: 13px; }
 h1 { font-size: 32px; line-height: 1.3; letter-spacing: -.02em; }
 .lede { color: var(--text-2); margin-top: 12px; max-width: 34em; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
-.btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 20px; border: 0; background: var(--text); color: var(--bg); font-size: 14px; font-weight: 500; cursor: pointer; transition: opacity .15s; }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; white-space: nowrap; padding: 0 16px; border-radius: 20px; border: 0; background: var(--text); color: var(--bg); font-size: 14px; font-weight: 500; cursor: pointer; transition: opacity .15s; }
 .btn:hover { opacity: .88; }
 .btn:active { transform: scale(.98); }
 .btn.quiet { background: var(--raised); color: var(--text); }
@@ -129,6 +129,16 @@ h1 { font-size: 32px; line-height: 1.3; letter-spacing: -.02em; }
 .hud .live { display: inline-flex; align-items: center; gap: 8px; font-family: var(--sans); }
 .hud .live i { width: 6px; height: 6px; border-radius: 3px; background: var(--accent); }
 .bracket { transition: transform .7s var(--ease) .35s; }
+
+
+/* Screens reel: real app screens drifting past at a slight tilt */
+.reel { position: relative; height: 300px; margin: 8px -24px 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.reel-track { position: absolute; left: 0; top: 36px; display: flex; gap: 16px; width: max-content; transform: rotate(-4deg); animation: reel 60s linear infinite; }
+.reel img { width: 180px; height: auto; border-radius: 18px; box-shadow: 0 0 0 1px var(--line-2); }
+.reel:hover .reel-track { animation-play-state: paused; }
+@keyframes reel { to { translate: -50% 0; } }
+@media (prefers-reduced-motion: reduce) { .reel-track { animation: none; } }
+@media (max-width: 960px) { .reel { margin: 8px -16px 0; height: 220px; } .reel img { width: 130px; border-radius: 14px; } }
 
 /* Section heads */
 section { padding-top: 48px; }
@@ -375,38 +385,354 @@ footer a:hover { color: var(--text); }
           <li data-en="No data collected">수집하는 데이터 없음</li>
         </ul>
       </div>
-      <figure class="enter d2" style="margin:0">
-        <div class="hall" id="hall">
-          <svg class="scene" viewBox="0 0 560 640" role="img" aria-label="어두운 강당 스크린에 비스듬히 비친 슬라이드를 촬영 가이드의 네 모서리가 찾아 감싸는 장면" data-en-label="In a dark lecture hall, the four capture corners find a slide projected at an angle">
-            <polygon points="104,150 466,122 480,392 112,380" fill="#ece6da"/>
-            <g transform="matrix(0.995,-0.077,0.03,0.99,0,0)">
-              <text x="128" y="214" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="22" font-weight="600" fill="#2b2620">온디바이스 AI 앱 만들기</text>
-              <text x="128" y="240" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="12" fill="#6d655a">2026 모바일 개발자 컨퍼런스 · 세션 B</text>
-              <rect x="130" y="272" width="150" height="5" rx="2" fill="#8f877b"/>
-              <rect x="130" y="292" width="178" height="5" rx="2" fill="#b5ad9f"/>
-              <rect x="130" y="312" width="132" height="5" rx="2" fill="#b5ad9f"/>
-              <rect x="130" y="332" width="160" height="5" rx="2" fill="#b5ad9f"/>
-              <rect x="352" y="318" width="18" height="32" fill="#c6bdaf"/>
-              <rect x="378" y="300" width="18" height="50" fill="#c6bdaf"/>
-              <rect x="404" y="280" width="18" height="70" fill="#c6bdaf"/>
-              <rect x="430" y="258" width="18" height="92" fill="#c87a2c"/>
-            </g>
-            <g fill="#0b0a09">
-              <ellipse cx="70" cy="520" rx="44" ry="50"/><rect x="0" y="560" width="150" height="80" rx="40"/>
-              <ellipse cx="236" cy="540" rx="40" ry="46"/><rect x="170" y="575" width="140" height="70" rx="36"/>
-              <ellipse cx="420" cy="512" rx="46" ry="52"/><rect x="345" y="555" width="160" height="90" rx="42"/>
-              <ellipse cx="560" cy="548" rx="40" ry="46"/>
-            </g>
-            <g fill="none" stroke="#e3943f" stroke-width="4" stroke-linecap="square">
-              <path class="bracket" data-from="64,96" data-to="94,140" d="M0 26V0H26"/>
-              <path class="bracket" data-from="496,96" data-to="476,112" d="M-26 0H0V26"/>
-              <path class="bracket" data-from="496,432" data-to="490,402" d="M0 -26V0H-26"/>
-              <path class="bracket" data-from="64,432" data-to="102,390" d="M26 0H0V-26"/>
-            </g>
-          </svg>
-          <div class="hud"><span class="live"><i></i><span data-en="Auto-capture">자동 촬영</span></span><span>12 / ∞</span></div>
+      <div class="enter d2">
+<style>
+/* Story player: a lecture hall where slides keep changing; the capture
+   corners lock onto one, it is shot, straightened, read, and edited on a
+   laptop. Ideas taken from designbookmark.com motion pieces (read along,
+   step progress, marker) and DjectStudio's device reels; built from scratch. */
+.story { margin: 0; }
+.stage { position: relative; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; background: #0d0c0b; container-type: inline-size; isolation: isolate; }
+.stage .bg { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .7s var(--ease), filter .7s var(--ease); }
+.stage.dim .bg { opacity: .18; filter: blur(2px); }
+.stage .crowd { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: auto; z-index: 3; transition: opacity .6s var(--ease); pointer-events: none; }
+.stage.dim .crowd { opacity: 0; }
+
+.screen { position: absolute; left: 50%; top: 50%; width: 44%; aspect-ratio: 16 / 9; z-index: 2;
+  transform: translate(-44%, -84%) perspective(1100px) rotateY(-24deg) rotateX(6deg) rotateZ(-1.8deg);
+  transition: transform .9s cubic-bezier(.65, 0, .35, 1), opacity .5s var(--ease); transform-style: preserve-3d; }
+.stage.flat .screen { transform: translate(-50%, -50%) scale(1.62); }
+.stage.away .screen { opacity: 0; }
+.stage.reset .screen, .stage.reset .brk, .stage.reset .laptop, .stage.reset .bg, .stage.reset .crowd { transition: none !important; }
+.screen .glow { position: absolute; inset: -14%; background: radial-gradient(closest-side, rgba(236, 230, 218, .16), transparent); z-index: -1; transition: opacity .6s; }
+.stage.flat .screen .glow { opacity: 0; }
+.sl { position: absolute; inset: 0; border-radius: 2px; background: #f3eee5; color: #221e19; overflow: hidden; container-type: inline-size; opacity: 0; transition: opacity .45s var(--ease); font-family: var(--sans); }
+.sl.on { opacity: 1; }
+.sl.dark { background: #1c2230; color: #eef1f6; }
+.sl .t { position: absolute; left: 7%; top: 10%; font-size: 6cqi; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; white-space: nowrap; }
+.sl .s { position: absolute; left: 7%; top: 22%; font-size: 2.6cqi; color: #7a7166; }
+.sl.dark .s { color: #93a0b4; }
+.sl ul { position: absolute; left: 7%; top: 35%; width: 52%; margin: 0; padding: 0 0 0 1.1em; font-size: 3cqi; line-height: 1.85; color: #3b352d; }
+.sl.dark ul { color: #c9d2de; }
+.sl .bars { position: absolute; right: 8%; bottom: 18%; width: 28%; height: 44%; display: flex; align-items: flex-end; gap: 9%; border-bottom: 1px solid rgba(0,0,0,.15); }
+.sl .bars i { flex: 1; background: #cbc2b4; }
+.sl .bars i.on { background: #c87a2c; }
+.sl .big { position: absolute; left: 7%; top: 36%; font-size: 15cqi; font-weight: 600; letter-spacing: -.04em; }
+.sl .foot { position: absolute; left: 7%; bottom: 7%; font-size: 1.9cqi; color: #8c8378; }
+.sl .line { position: absolute; left: 7%; height: 1.4cqi; border-radius: 1cqi; background: currentColor; opacity: .18; }
+
+/* Recognised-text boxes on slide A */
+.ocr { position: absolute; inset: 0; pointer-events: none; }
+.ocr b { position: absolute; border-radius: .6cqi; box-shadow: 0 0 0 .25cqi rgba(227, 148, 63, .9); background: rgba(227, 148, 63, .1); opacity: 0; transform: scale(.98); transition: opacity .25s, transform .25s var(--ease); }
+.ocr b.on { opacity: 1; transform: none; }
+.ocr .sweep { position: absolute; height: 5.2cqi; border-radius: 1cqi; background: rgba(255, 255, 255, .55); mix-blend-mode: soft-light; opacity: 0; }
+
+.corner { position: absolute; width: 0; height: 0; }
+.corner.tl { left: 0; top: 0; } .corner.tr { right: 0; top: 0; } .corner.br { right: 0; bottom: 0; } .corner.bl { left: 0; bottom: 0; }
+
+/* Capture corners */
+.brk { position: absolute; left: 0; top: 0; width: 5.2%; aspect-ratio: 1; z-index: 5; pointer-events: none; transition: transform .55s cubic-bezier(.3, 1.3, .5, 1), opacity .4s; }
+.brk svg { width: 100%; height: 100%; overflow: visible; }
+.brk path { fill: none; stroke: rgba(247, 245, 241, .9); stroke-width: 3; stroke-linecap: square; transition: stroke .3s; }
+.stage.lock .brk path { stroke: var(--accent); }
+.stage.flat .brk { opacity: 0; transition: opacity .3s; }
+.brk.b1 { --sx: 1; --sy: 1; } .brk.b2 { --sx: -1; --sy: 1; } .brk.b3 { --sx: -1; --sy: -1; } .brk.b4 { --sx: 1; --sy: -1; }
+
+/* Camera chrome */
+.hud { position: absolute; inset: 3% 3.2% auto; z-index: 6; display: flex; justify-content: space-between; align-items: center; font-size: max(11px, 1.5cqi); color: #d8d3cb; transition: opacity .4s; }
+.hud .pillish { display: inline-flex; align-items: center; gap: .6em; padding: .45em .9em; border-radius: 99px; background: rgba(15, 14, 13, .6); backdrop-filter: blur(8px); }
+.hud .dot { width: .55em; height: .55em; border-radius: 50%; background: var(--accent); }
+.hud .num { font-family: var(--mono); font-feature-settings: "tnum"; }
+.tray { position: absolute; left: 3.2%; right: 3.2%; bottom: 3.5%; z-index: 6; display: flex; align-items: center; gap: 1%; transition: opacity .4s; }
+.tray .th { width: 7.4%; aspect-ratio: 16 / 10; border-radius: 4px; background: #e9e3d8; box-shadow: 0 0 0 1px rgba(255,255,255,.2); transform-origin: left center; }
+.tray .th.dark { background: #1c2230; }
+.tray .th.add { animation: thumbIn .5s cubic-bezier(.3, 1.3, .5, 1); }
+@keyframes thumbIn { from { transform: translateY(-160%) scale(1.8); opacity: 0; } }
+.tray .shutter { margin-left: auto; width: 6.6%; aspect-ratio: 1; border-radius: 50%; border: max(2px, .3cqi) solid #f3efe8; display: grid; place-items: center; position: relative; }
+.tray .shutter::after { content: ""; width: 78%; height: 78%; border-radius: 50%; background: #f3efe8; transition: transform .15s; }
+.tray .shutter.press::after { transform: scale(.86); }
+.tray .ring { position: absolute; inset: -18%; transform: rotate(-90deg); }
+.tray .ring circle { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.tray .ring.run circle { animation: ring .8s linear forwards; }
+@keyframes ring { to { stroke-dashoffset: 0; } }
+.stage.flat .hud, .stage.flat .tray { opacity: 0; }
+.flash { position: absolute; inset: 0; z-index: 7; background: #fff; opacity: 0; pointer-events: none; }
+.flash.go { animation: flash .32s ease-out; }
+@keyframes flash { 0% { opacity: .55; } 100% { opacity: 0; } }
+
+/* Status chip that names the current step */
+.chip-s { position: absolute; left: 50%; bottom: 6%; z-index: 8; transform: translate(-50%, 8px); opacity: 0; padding: .5em 1em; border-radius: 99px; background: rgba(28, 26, 24, .88); color: #ecebe7; font-size: max(11px, 1.5cqi); white-space: nowrap; transition: opacity .3s, transform .3s var(--ease); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+.chip-s.on { opacity: 1; transform: translate(-50%, 0); }
+.chip-s .mono { color: #85817a; margin-left: .6em; }
+
+/* Laptop */
+.laptop { position: absolute; left: 50%; bottom: -2%; width: 74%; z-index: 9; transform: translate(-50%, 40%); opacity: 0; transition: transform .8s cubic-bezier(.2, .9, .3, 1), opacity .5s; }
+.stage.edit .laptop { transform: translate(-50%, 0); opacity: 1; }
+.lid { border-radius: 1.6cqi 1.6cqi 0 0; background: #2a2825; padding: 1.4%; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.lcd { aspect-ratio: 16 / 10; border-radius: .6cqi; background: #e9e6e1; overflow: hidden; display: flex; flex-direction: column; }
+.base { height: 1.6cqi; margin: 0 -4%; border-radius: 0 0 2cqi 2cqi; background: linear-gradient(#3a3733, #22201d); }
+.base::before { content: ""; display: block; width: 14%; height: 40%; margin: 0 auto; border-radius: 0 0 .8cqi .8cqi; background: #1a1816; }
+.pp-bar { display: flex; align-items: center; gap: 1.2%; height: 7%; padding: 0 2%; background: #f6f4f0; border-bottom: 1px solid #ddd8d0; font-size: 1.2cqi; color: #5e574d; }
+.pp-bar i { width: .9cqi; height: .9cqi; border-radius: 50%; background: #d4cec4; }
+.pp-bar span { margin-left: 1%; font-family: var(--mono); }
+.pp-tools { display: flex; gap: 1.6%; height: 6%; align-items: center; padding: 0 2%; background: #f6f4f0; border-bottom: 1px solid #ddd8d0; }
+.pp-tools u { display: block; width: 4.5%; height: 36%; border-radius: .3cqi; background: #e2ddd5; text-decoration: none; }
+.pp-tools u.on { background: #d9c6ad; }
+.pp-body { flex: 1; display: grid; grid-template-columns: 15% 1fr; min-height: 0; }
+.pp-side { background: #efece7; border-right: 1px solid #ddd8d0; padding: 6% 10%; display: grid; gap: 4%; align-content: start; }
+.pp-side i { display: block; aspect-ratio: 16 / 9; border-radius: .3cqi; background: #fff; box-shadow: 0 0 0 1px #ddd8d0; }
+.pp-side i.on { box-shadow: 0 0 0 2px #c87a2c; }
+.pp-canvas { display: grid; place-items: center; padding: 4%; }
+.pp-slide { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #fbf9f5; box-shadow: 0 1px 3px rgba(0,0,0,.12); container-type: inline-size; overflow: hidden; color: #221e19; }
+.pp-slide .tbox { position: absolute; left: 6%; top: 9%; padding: .4cqi .9cqi; font-size: 5.4cqi; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; box-shadow: 0 0 0 1px #3a7bd5; }
+.pp-slide .tbox i { position: absolute; width: 1.1cqi; height: 1.1cqi; background: #fff; box-shadow: 0 0 0 1px #3a7bd5; }
+.tbox i:nth-child(1) { left: -.6cqi; top: -.6cqi; } .tbox i:nth-child(2) { right: -.6cqi; top: -.6cqi; } .tbox i:nth-child(3) { left: -.6cqi; bottom: -.6cqi; } .tbox i:nth-child(4) { right: -.6cqi; bottom: -.6cqi; }
+.pp-slide ul { position: absolute; left: 6%; top: 33%; width: 56%; margin: 0; padding: 0 0 0 1.1em; font-size: 2.8cqi; line-height: 1.85; color: #3b352d; }
+.pp-slide .bars { position: absolute; right: 8%; bottom: 18%; width: 26%; height: 44%; display: flex; align-items: flex-end; gap: 9%; border-bottom: 1px solid rgba(0,0,0,.15); }
+.pp-slide .bars i { flex: 1; background: #cbc2b4; } .pp-slide .bars i.on { background: #c87a2c; }
+.typed::after { content: ""; display: inline-block; width: .14em; height: 1em; margin-left: .05em; vertical-align: -.12em; background: #221e19; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Step progress */
+.steps { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.steps li { font-size: 13px; color: var(--muted); transition: color .3s; cursor: pointer; }
+.steps li b { font-weight: 500; }
+.steps li .mono { font-size: 12px; margin-right: 6px; }
+.steps li .sbar { display: block; height: 2px; margin-bottom: 8px; border-radius: 1px; background: var(--line-2); overflow: hidden; }
+.steps li .sbar i { display: block; height: 100%; width: 0; background: var(--text); }
+.steps li.on { color: var(--text); }
+.steps li.on .bar i { animation: fill var(--d, 3s) linear forwards; }
+.steps li.done .bar i { width: 100%; }
+@keyframes fill { to { width: 100%; } }
+.steps-cap { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+@media (max-width: 520px) { .steps-cap { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .screen, .brk, .laptop, .sl, .ocr b { transition: none !important; }
+  .steps li.on .bar i { animation: none; width: 100%; }
+}
+</style>
+
+<figure class="story" id="story" aria-label="강연장에서 슬라이드가 계속 바뀌고, 촬영 모서리가 한 장을 찾아 찍은 뒤 반듯하게 펴고 글자를 읽어 노트북 PowerPoint에서 편집하는 과정" data-en-label="In a lecture hall the slides keep changing; the capture corners lock onto one, shoot it, straighten it, read the text and open it for editing in PowerPoint on a laptop">
+  <div class="stage" id="stage">
+    <svg class="bg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1916"/><stop offset=".65" stop-color="#12110f"/><stop offset="1" stop-color="#0b0a09"/></linearGradient>
+        <radialGradient id="spill" cx=".52" cy=".28" r=".45"><stop offset="0" stop-color="#3a352d" stop-opacity=".9"/><stop offset="1" stop-color="#12110f" stop-opacity="0"/></radialGradient>
+        <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff6e6" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+      </defs>
+      <rect width="1600" height="1000" fill="url(#wall)"/>
+      <rect width="1600" height="1000" fill="url(#spill)"/>
+      <!-- ceiling lights -->
+      <g fill="#f5e7cf" opacity=".55" filter="url(#soft)">
+        <circle cx="180" cy="60" r="5"/><circle cx="420" cy="48" r="5"/><circle cx="660" cy="42" r="5"/><circle cx="940" cy="42" r="5"/><circle cx="1180" cy="48" r="5"/><circle cx="1420" cy="60" r="5"/>
+      </g>
+      <!-- side wall panels -->
+      <g fill="#1f1d1a" opacity=".8"><path d="M0 120 L150 160 L150 760 L0 860Z"/><path d="M1600 120 L1450 160 L1450 760 L1600 860Z"/></g>
+      <g stroke="#2a2723" stroke-width="2" opacity=".7"><path d="M40 150 V830"/><path d="M95 160 V800"/><path d="M1560 150 V830"/><path d="M1505 160 V800"/></g>
+      <!-- projector beam -->
+      <path d="M800 -40 L520 180 L1180 160Z" fill="url(#beam)"/>
+      <!-- stage floor and podium with a speaker -->
+      <path d="M0 720 L1600 700 L1600 1000 L0 1000Z" fill="#100f0d"/>
+      <g opacity=".95">
+        <rect x="1220" y="560" width="120" height="170" rx="6" fill="#1e1c19"/>
+        <rect x="1210" y="548" width="140" height="18" rx="4" fill="#262320"/>
+        <ellipse cx="1180" cy="455" rx="28" ry="34" fill="#151311"/>
+        <path d="M1132 720 C1132 560 1150 505 1180 500 C1212 505 1232 560 1232 720Z" fill="#151311"/>
+      </g>
+    </svg>
+    <div class="screen" id="screen">
+      <div class="glow"></div>
+      <div class="sl" data-i="0"><div class="t">왜 서버 없이 만들었나</div><div class="s">2026 모바일 개발자 컨퍼런스 · 세션 B</div><div class="big">0건</div><div class="foot" style="bottom:20%;font-size:2.6cqi;color:#5e574d">서버로 보내는 사용자 데이터</div></div>
+      <div class="sl dark" data-i="1"><div class="t">Gemini Nano 데모</div><div class="s">네트워크를 끈 상태로 요약하기</div><div class="line" style="top:42%;width:54%;color:#fff"></div><div class="line" style="top:52%;width:40%;color:#fff"></div><div class="line" style="top:62%;width:47%;color:#fff"></div><div class="foot" style="color:#6f7b8e">2026 모바일 개발자 컨퍼런스 · 세션 B</div></div>
+      <div class="sl" data-i="2" id="slA"><div class="t">온디바이스 AI 앱 만들기</div><div class="s">2026 모바일 개발자 컨퍼런스 · 세션 B</div><ul><li>Gemini Nano로 네트워크 없이 요약</li><li>응답 지연 1.2초 → 0.3초</li><li>오프라인에서도 같은 기능</li></ul><div class="bars"><i style="height:24%"></i><i style="height:40%"></i><i style="height:62%"></i><i class="on" style="height:90%"></i></div><div class="foot">12 / 18</div>
+        <div class="ocr" id="ocr"><span class="sweep" id="sweep"></span>
+          <b style="left:5.6%;top:8.4%;width:64%;height:10.6%"></b>
+          <b style="left:5.6%;top:20.6%;width:42%;height:5.6%"></b>
+          <b style="left:9%;top:34.4%;width:46%;height:6.2%"></b>
+          <b style="left:9%;top:43.6%;width:32%;height:6.2%"></b>
+          <b style="left:9%;top:52.8%;width:34%;height:6.2%"></b>
         </div>
-      </figure>
+      </div>
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner br"></i><i class="corner bl"></i>
+    </div>
+    <svg class="crowd" viewBox="0 0 1600 300" aria-hidden="true">
+      <g fill="#0a0908">
+        <ellipse cx="120" cy="190" rx="70" ry="82"/><rect x="10" y="250" width="230" height="80" rx="60"/>
+        <ellipse cx="420" cy="215" rx="64" ry="76"/><rect x="320" y="270" width="210" height="60" rx="54"/>
+        <ellipse cx="760" cy="230" rx="60" ry="70"/><rect x="665" y="280" width="200" height="50" rx="50"/>
+        <ellipse cx="1080" cy="205" rx="68" ry="80"/><rect x="975" y="262" width="220" height="70" rx="58"/>
+        <ellipse cx="1420" cy="185" rx="74" ry="86"/><rect x="1300" y="248" width="240" height="80" rx="62"/>
+      </g>
+    </svg>
+    <div class="brk b1"><svg viewBox="0 0 40 40"><path d="M2 22V2H22"/></svg></div>
+    <div class="brk b2"><svg viewBox="0 0 40 40"><path d="M18 2H38V22"/></svg></div>
+    <div class="brk b3"><svg viewBox="0 0 40 40"><path d="M38 18V38H18"/></svg></div>
+    <div class="brk b4"><svg viewBox="0 0 40 40"><path d="M22 38H2V18"/></svg></div>
+    <div class="hud" aria-hidden="true"><span class="pillish"><span class="dot"></span><span data-en="Auto-capture">자동 촬영</span></span><span class="pillish num" id="cnt">11 / ∞</span></div>
+    <div class="tray" aria-hidden="true" id="tray"><span class="th"></span><span class="th dark"></span><span class="th"></span>
+      <span class="shutter" id="shutter"><svg class="ring" id="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" pathLength="100"/></svg></span></div>
+    <div class="flash" id="flash"></div>
+    <div class="laptop" aria-hidden="true">
+      <div class="lid"><div class="lcd">
+        <div class="pp-bar"><i></i><i></i><i></i><span>온디바이스AI_세션B.pptx</span></div>
+        <div class="pp-tools"><u></u><u class="on"></u><u></u><u></u><u></u><u></u></div>
+        <div class="pp-body">
+          <div class="pp-side"><i></i><i></i><i class="on"></i><i></i></div>
+          <div class="pp-canvas"><div class="pp-slide">
+            <div class="tbox"><span id="typed">온디바이스 AI 앱 만들기</span><i></i><i></i><i></i><i></i></div>
+            <ul><li>Gemini Nano로 네트워크 없이 요약</li><li>응답 지연 1.2초 → 0.3초</li><li>오프라인에서도 같은 기능</li></ul>
+            <div class="bars"><i style="height:24%"></i><i style="height:40%"></i><i style="height:62%"></i><i class="on" style="height:90%"></i></div>
+          </div></div>
+        </div>
+      </div></div>
+      <div class="base"></div>
+    </div>
+    <div class="chip-s" id="chip" aria-live="polite"></div>
+  </div>
+  <ol class="steps" id="steps">
+    <li data-s="0"><span class="sbar"><i></i></span><span class="mono">01</span><b data-en="Capture">찍기</b><span class="steps-cap" data-en="Shoots when the slide settles">슬라이드가 멈추면 촬영</span></li>
+    <li data-s="1"><span class="sbar"><i></i></span><span class="mono">02</span><b data-en="Straighten">펴기</b><span class="steps-cap" data-en="Finds edges, squares it up">테두리를 찾아 반듯하게</span></li>
+    <li data-s="2"><span class="sbar"><i></i></span><span class="mono">03</span><b data-en="Read">읽기</b><span class="steps-cap" data-en="Text read on the phone">글자를 폰 안에서 인식</span></li>
+    <li data-s="3"><span class="sbar"><i></i></span><span class="mono">04</span><b data-en="Edit">편집</b><span class="steps-cap" data-en="Real text boxes on your laptop">노트북에서 진짜 텍스트 상자로</span></li>
+  </ol>
+</figure>
+
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var screen = document.getElementById('screen');
+  var slides = screen.querySelectorAll('.sl');
+  var brks = stage.querySelectorAll('.brk');
+  var boxes = document.querySelectorAll('#ocr b');
+  var sweep = document.getElementById('sweep');
+  var steps = document.querySelectorAll('#steps li');
+  var chip = document.getElementById('chip');
+  var cnt = document.getElementById('cnt');
+  var tray = document.getElementById('tray');
+  var ring = document.getElementById('ring');
+  var shutter = document.getElementById('shutter');
+  var flash = document.getElementById('flash');
+  var typed = document.getElementById('typed');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var en = function () { return document.documentElement.lang === 'en'; };
+  var DUR = [4600, 1700, 2800, 4200];
+  var timers = [], running = false, count = 11, follow = 0;
+
+  function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
+  function clearAll() { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(follow); }
+  function show(i) { slides.forEach(function (s) { s.classList.toggle('on', +s.dataset.i === i); }); }
+  function say(ko, enText, meta) {
+    chip.innerHTML = (en() ? enText : ko) + (meta ? '<span class="mono">' + meta + '</span>' : '');
+    chip.classList.toggle('on', !!ko);
+  }
+  function setStep(n) {
+    steps.forEach(function (li, i) {
+      li.classList.toggle('on', i === n); li.classList.toggle('done', i < n);
+      li.style.setProperty('--d', DUR[i] + 'ms');
+      if (i === n) { var b = li.querySelector(".sbar i"); b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; }
+    });
+  }
+  // Brackets: idle at the guide, or locked to the projected corners of the slide.
+  function guide() {
+    var w = stage.clientWidth, h = stage.clientHeight;
+    return [[w * .2, h * .12], [w * .8, h * .12], [w * .8, h * .66], [w * .2, h * .66]];
+  }
+  function corners() {
+    var r = stage.getBoundingClientRect();
+    return ['tl', 'tr', 'br', 'bl'].map(function (k) {
+      var c = screen.querySelector('.corner.' + k).getBoundingClientRect();
+      return [c.left - r.left, c.top - r.top];
+    });
+  }
+  function place(pts) {
+    var bw = brks[0].offsetWidth;
+    brks.forEach(function (b, i) {
+      var p = pts[i], sx = (i === 0 || i === 3) ? -bw * .06 : -bw * .94, sy = (i < 2) ? -bw * .06 : -bw * .94;
+      b.style.transform = 'translate(' + (p[0] + sx) + 'px,' + (p[1] + sy) + 'px)';
+    });
+  }
+  function track(ms) {
+    var end = performance.now() + ms;
+    (function tick() { place(corners()); if (performance.now() < end) follow = requestAnimationFrame(tick); })();
+  }
+
+  function reset() {
+    stage.className = 'stage reset';
+    requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.remove('reset'); }); }); show(0); say('');
+    boxes.forEach(function (b) { b.classList.remove('on'); });
+    sweep.style.opacity = 0;
+    typed.textContent = '온디바이스 AI 앱 만들기'; typed.classList.remove('typed');
+    tray.querySelectorAll('.th.add').forEach(function (t) { t.remove(); });
+    count = 11; cnt.textContent = count + ' / ∞';
+    ring.classList.remove('run');
+    place(guide());
+  }
+
+  function run() {
+    clearAll(); reset(); setStep(0);
+    // 1. Capture: slides keep changing; the corners wait until one settles.
+    later(200, function () { say('슬라이드가 바뀌는 중 · 기다리는 중', 'Slide changing · waiting', ''); });
+    later(1300, function () { show(1); });
+    later(2500, function () { show(2); });
+    later(3100, function () { stage.classList.add('lock'); track(600); say('슬라이드를 찾았어요', 'Slide found', ''); ring.classList.add('run'); });
+    later(3950, function () {
+      flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
+      shutter.classList.add('press'); setTimeout(function () { shutter.classList.remove('press'); }, 160);
+      var t = document.createElement('span'); t.className = 'th add'; tray.insertBefore(t, shutter);
+      count += 1; cnt.textContent = count + ' / ∞';
+      say('저장했어요', 'Saved', 'slide ' + count);
+    });
+    // 2. Straighten
+    later(DUR[0], function () {
+      setStep(1); ring.classList.remove('run');
+      stage.classList.add('dim', 'flat'); track(950);
+      say('테두리를 찾아 반듯하게 폈어요', 'Edges found and squared up', '');
+    });
+    // 3. Read: a read-along sweep, then each line becomes a text box.
+    var t3 = DUR[0] + DUR[1];
+    later(t3, function () { setStep(2); say('글자를 읽는 중 · 휴대폰 안에서', 'Reading text · on the phone', 'ko'); });
+    boxes.forEach(function (b, i) {
+      later(t3 + 300 + i * 380, function () {
+        sweep.style.cssText = 'opacity:1;left:' + b.style.left + ';top:' + b.style.top + ';width:' + b.style.width + ';transition:none';
+        b.classList.add('on');
+      });
+    });
+    later(t3 + 300 + boxes.length * 380, function () { sweep.style.opacity = 0; say('5줄을 텍스트로 바꿨어요', '5 lines turned into text', 'on-device'); });
+    // 4. Edit on the laptop: the title is a real text box; type a new title.
+    var t4 = t3 + DUR[2];
+    later(t4, function () { setStep(3); stage.classList.add('edit', 'away'); say(''); });
+    var next = '온디바이스 AI, 서버 없이';
+    later(t4 + 1300, function () { typed.classList.add('typed'); });
+    var base = typed.textContent;
+    for (var k = 0; k <= base.length; k++) (function (k) { later(t4 + 1500 + k * 28, function () { typed.textContent = base.slice(0, base.length - k); }); })(k);
+    for (var j = 1; j <= next.length; j++) (function (j) { later(t4 + 1500 + base.length * 28 + 200 + j * 70, function () { typed.textContent = next.slice(0, j); }); })(j);
+    later(t4 + DUR[3], run);
+  }
+
+  function start() { if (running) return; running = true; run(); }
+  function stop() { running = false; clearAll(); }
+  if (reduce) {
+    show(2); place(guide()); stage.classList.add('lock');
+    requestAnimationFrame(function () { place(corners()); });
+    steps.forEach(function (li) { li.classList.add('done'); });
+  } else {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { e[0].isIntersecting ? start() : stop(); }, { threshold: .3 }).observe(stage);
+    } else { start(); }
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    window.addEventListener('resize', function () { if (!stage.classList.contains('lock')) place(guide()); else place(corners()); });
+  }
+  steps.forEach(function (li) { li.addEventListener('click', function () { if (!reduce) { stop(); start(); } }); });
+  place(guide());
+})();
+</script>
+
+      </div>
+    </div>
+
+    <div class="reel" aria-hidden="true">
+      <div class="reel-track"><img src="assets/shots/camera.jpg" alt="" loading="lazy" width="720" height="900"><img src="assets/shots/review.jpg" alt="" loading="lazy" width="720" height="900"><img src="assets/shots/adjust.jpg" alt="" loading="lazy" width="720" height="900"><img src="assets/shots/export.jpg" alt="" loading="lazy" width="720" height="900"><img src="assets/shots/home.jpg" alt="" loading="lazy" width="720" height="900"><img src="assets/shots/premium.jpg" alt="" loading="lazy" width="720" height="900"><img src="assets/shots/policy.jpg" alt="" loading="lazy" width="720" height="900"><img src="assets/shots/camera.jpg" alt="" loading="lazy" width="720" height="900"><img src="assets/shots/review.jpg" alt="" loading="lazy" width="720" height="900"><img src="assets/shots/adjust.jpg" alt="" loading="lazy" width="720" height="900"><img src="assets/shots/export.jpg" alt="" loading="lazy" width="720" height="900"><img src="assets/shots/home.jpg" alt="" loading="lazy" width="720" height="900"><img src="assets/shots/premium.jpg" alt="" loading="lazy" width="720" height="900"><img src="assets/shots/policy.jpg" alt="" loading="lazy" width="720" height="900"></div>
     </div>
 
     <section id="features" aria-labelledby="feat-h">
@@ -708,21 +1034,6 @@ footer a:hover { color: var(--text); }
     t.dataset.en = 'Pre-order the iPhone version on the App Store';
     t.textContent = 'App Store에서 iPhone 버전 사전 주문하기';
   }
-
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Capture corners start on the guide and snap onto the slide, once.
-  var hall = document.getElementById('hall');
-  var brackets = hall.querySelectorAll('.bracket');
-  function place(useTo) {
-    brackets.forEach(function (b) {
-      var p = (useTo ? b.dataset.to : b.dataset.from).split(',');
-      b.setAttribute('transform', 'translate(' + p[0] + ' ' + p[1] + ')');
-      b.style.transform = 'translate(' + p[0] + 'px,' + p[1] + 'px)';
-    });
-  }
-  place(reduce);
-  if (!reduce) setTimeout(function () { requestAnimationFrame(function () { place(true); }); }, 500);
 
   // Filter chips
   var chips = document.querySelectorAll('.chip');
